@@ -1,14 +1,28 @@
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
 import type { Lang } from "./i18n";
 
 /** Drafts are shown in `astro dev` and hidden from the built site. */
 export const showDrafts = import.meta.env.DEV;
 
+/** Read a boolean flag from src/data/site.yaml synchronously (components need it without await). */
+function siteFlag(key: string): boolean {
+  try {
+    const entries = parse(readFileSync(`${process.cwd()}/src/data/site.yaml`, "utf8")) as Record<string, unknown>[];
+    return entries.find((e) => e.id === "main")?.[key] === true;
+  } catch {
+    return false;
+  }
+}
+
 /**
- * "Not filled in yet" boxes. On in `astro dev`; for a build that shows them,
- * run `SHOW_PLACEHOLDERS=true npm run build`. Never deploy with them on.
+ * "Not filled in yet" boxes. On in `astro dev`, with `SHOW_PLACEHOLDERS=true`,
+ * or on the published site while site.yaml has `show_placeholders: true`
+ * (turn it off before the qualification review).
  */
-export const showPlaceholders = import.meta.env.DEV || process.env.SHOW_PLACEHOLDERS === "true";
+export const showPlaceholders =
+  import.meta.env.DEV || process.env.SHOW_PLACEHOLDERS === "true" || siteFlag("show_placeholders");
 
 export async function getSite() {
   const entry = await getEntry("site", "main");

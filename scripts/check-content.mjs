@@ -40,6 +40,7 @@ for (const key of SITE_FILE_KEYS) {
   if (site[key] && !publicFile(site[key])) errors.push(`site.yaml: ${key} points to a missing file: public${site[key]}`);
 }
 
+if (site.show_placeholders) missing.push("site.yaml: show_placeholders — the published site shows the 'not filled in yet' boxes; set to false before submission");
 if (site.noindex) missing.push("site.yaml: noindex — search engines are blocked; set to false when the site is ready");
 
 // --- members (S-W1) ---

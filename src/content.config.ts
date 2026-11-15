@@ -40,6 +40,8 @@ const site = defineCollection({
     qualification_video: optText,
     // true = ask search engines not to list the site (while it is unfinished)
     noindex: z.boolean().default(false),
+    // true = show the "not filled in yet" boxes on the published site too (until submission)
+    show_placeholders: z.boolean().default(false),
   }),
 });
 

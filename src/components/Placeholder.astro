@@ -1,9 +1,9 @@
 ---
 /**
  * A visible "what goes here" box for content that is not filled in yet.
- * Shown only while placeholders are enabled (npm run dev, or SHOW_PLACEHOLDERS=true);
- * it disappears automatically once the data is filled in.
- * Never shown on the published site: reviewers mark placeholder sites down (S-W1).
+ * Shown only while placeholders are enabled (npm run dev, SHOW_PLACEHOLDERS=true,
+ * or site.yaml show_placeholders: true); it disappears once the data is filled in.
+ * Must be off when reviewers look: they mark placeholder sites down (S-W1).
  */
 import { showPlaceholders } from "../lib/content";
 import { REQUIREMENTS } from "../lib/requirements.mjs";

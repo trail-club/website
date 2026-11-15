@@ -50,7 +50,10 @@ npm run check:strict   # 埋まっていない項目があれば失敗する（�
 
 - 値を入れると枠は自動で消える。枠のコードを消す必要はない。
 - 枠の文言（何が入るか、審査項目、編集する場所）は `src/lib/requirements.mjs` にまとめてあり、`npm run check:content` も同じ定義を使う。項目を増やすときはここに足し、ページでは `<Placeholder req="項目の id" />` と書く。
-- 公開用の build（`npm run build`）には出ない。公開サイトで見たいときだけ `SHOW_PLACEHOLDERS=true npm run build` を使う（これをデプロイしないこと）。
+- 公開サイト（trail-club.jp）に出すかは `src/data/site.yaml` の `show_placeholders` で決める。今は提出前なので `true`（メンバーが URL を開けば足りないものが分かる）。
+  - **申請フォームや SNS などに URL を出す前、遅くとも提出前に `false` にする。** 枠が残ったまま審査されると減点される（S-W1）。
+  - `true` の間は `noindex` に関係なく検索よけが入る。`npm run check:content` は `true` のままだと未入力として知らせる。
+- 手元で公開用と同じ形に枠つきで作るときは `SHOW_PLACEHOLDERS=true npm run build`。
 - Markdown の本文では `<div class="placeholder">ここに入るもの</div>` と書くと同じ枠になる。本文を書いたらこの行を消す。下書きでないページに残っていると `npm run check:content` が知らせる。
 
 ## ロゴ
@@ -96,7 +99,7 @@ PR では `.github/workflows/check.yml` が内容チェック、build、リン�
 ### 検索エンジンに載せない（未完成の間）
 
 `src/data/site.yaml` の `noindex: true` の間は、全ページに `<meta name="robots" content="noindex, nofollow">` が入り、Google などの検索結果に出ない（URL を知っている人と審査員は普通に見られる）。
-内容が揃ったら `noindex: false` にする。`npm run check:content` は `true` のままだと未入力として知らせる。
+内容が揃ったら `show_placeholders: false` と `noindex: false` にして push する（提出前の切り替えはこの2つだけ）。`npm run check:content` は `true` のままだと未入力として知らせる。
 `robots.txt` でクロールを禁止しないこと。禁止すると検索エンジンが noindex を読めず、URL だけ検索結果に載ることがある。
 
 ### 初回だけ必要な設定
