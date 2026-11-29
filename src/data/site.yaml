@@ -9,11 +9,11 @@
   show_placeholders: true
   league: RoboCup@Home Open Platform League (OPL)
   robot_name: AhaRobot
-  affiliation: ""            # TODO: university / lab (English)
-  affiliation_ja: ""         # TODO: 所属（日本語）
-  affiliation_url: ""
-  tagline: ""                # one sentence for the general public (English)
-  tagline_ja: ""             # 一般向けの一文（日本語）
+  affiliation: Matsuo-Iwasawa Laboratory, The University of Tokyo
+  affiliation_ja: 東京大学 松尾・岩澤研究室
+  affiliation_url: https://weblab.t.u-tokyo.ac.jp/
+  tagline: TRAIL Club builds AhaRobot, a low-cost, open-source dual-arm mobile robot that helps people with everyday tasks at home.
+  tagline_ja: TRAIL Club は、家庭での身の回りの手伝いをする低コスト・オープンソースの双腕移動ロボット AhaRobot を開発しています。
   contact_email: ""          # TODO: contact address shown on the Contact page
   github: https://github.com/trail-club
   youtube: ""
