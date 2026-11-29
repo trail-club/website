@@ -1,6 +1,6 @@
 # TRAIL チームサイト
 
-RoboCup@Home OPL に出場するチーム TRAIL の Web サイト（https://trail-club.jp）。
+RoboCup@Home OPL に出場するチーム TRAIL の Web サイト（[https://trail-club.jp](https://trail-club.jp)）。
 このサイトは資格審査の提出物の1つで、点数がつく。何をどこに書けば審査項目を満たすかは [CONTENTS.md](CONTENTS.md) を参照。
 
 ## 手元で見る
