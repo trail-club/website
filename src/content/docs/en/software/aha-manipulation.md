@@ -16,9 +16,7 @@ repo: https://github.com/trail-club/AhaRobot/tree/main/overlay_ws/src/aha_manipu
   - `reaching.py`: puts a horizontal hand at a point, with the fingers opening up and down to hold a door lever (used by `open_door`).
 - **Trajectory bridge for the real robot** (`arm_trajectory_bridge.py`): accepts the same `joint_trajectory` topic and `follow_joint_trajectory` action as a JointTrajectoryController and streams position commands to the real arm and lift boards at 50 Hz. It checks position, velocity and acceleration limits before accepting a trajectory, aborts on path or goal tolerance, and stops safely on cancel or lost joint states. For the lifts it compensates the board's own trapezoidal motion profile.
 
-Planning, execution and the operator screen are tested in simulation. Trajectory execution on the real arms and lifts goes through the bridge. The real robot's shared lift axis is not modelled for MoveIt yet.
-
-<div class="placeholder">要確認: 実機の腕で MoveIt の計画から実行まで通したか、ブリッジだけで動かしたか。把持（pick / place）の実機の状況。TDP・動画と合わせる</div>
+**Status.** Planning, execution and the operator screen are tested in simulation. On the real arms, mounted on a test frame, a test place action (MoveIt planning, execution through the trajectory bridge, and a check with the head camera) was tried on 2026-10-25: the object was put down in 5 of 8 trials and the whole action succeeded in 3. The failures came from joint readings out of range after a board reset, tall obstacles in the arm's path, trajectories over the acceleration limits and the final check missing the object; the limits were adjusted afterwards ([record](https://github.com/trail-club/AhaRobot/blob/main/docs/context/place.md), Japanese). In the task runs of [aha_tasks](/software/aha-tasks/), picking and placing are still replaced by a simulated stand-in. The real robot's shared lift axis is not modelled for MoveIt yet.
 
 ## Requirements
 

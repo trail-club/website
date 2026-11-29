@@ -15,9 +15,7 @@ Navigation configuration and launch files for AhaRobot.
 - **Navigation on a fixed map** (`localized_nav.launch.py`): map_server, AMCL and Nav2. Used by [aha_tasks](/software/aha-tasks/) to move between named locations.
 - **Demo map** of the RoboCup Japan Open 2026 simulation arena (`maps/rcjo2026.yaml`, 0.05 m/pixel). It is generated from the collision boxes of the walls and furniture in the world, not from a SLAM survey, with a script in the package. The entrance door is left out of the map because it opens and closes; the laser sees it when it is closed.
 
-**Status: tested in simulation only.** The 2D LiDAR (`laser_link`) exists only in the simulated robot model, and the Nav2 settings (0.20 m/s, robot radius 0.40 m) are tuned for simulation, not for the real robot.
-
-<div class="placeholder">要確認: 実機でのナビゲーションの予定と状況（実機の LiDAR、地図づくり、Nav2 の調整）。まだなら上の Status のままでよい。TDP・動画と合わせる</div>
+**Status: tested in simulation only.** The 2D LiDAR (`laser_link`) exists only in the simulated robot model, and the Nav2 settings (0.20 m/s, robot radius 0.40 m) are tuned for simulation, not for the real robot. Localization and navigation on the real robot are not set up yet.
 
 ## Requirements
 

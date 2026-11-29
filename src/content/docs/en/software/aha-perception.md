@@ -33,7 +33,11 @@ One image takes about 7 s on the DGX Spark (SAM 3.1 about 5 s, Qwen3.8 about 2 s
 
 For simulation, `sim_object_detector.py` and `sim_person_detector.py` publish the same topics from Gazebo ground truth, and `sim_depth_noise.py` adds D435i-like noise to the simulated depth.
 
-<div class="placeholder">要確認: 物体の認識・人の認識・音声を、実機のカメラとマイクでどこまで確かめたか。README の測定はシミュレーションの画像。実機で確かめていれば一言書く</div>
+**Status on the real hardware** (records in [docs/context](https://github.com/trail-club/AhaRobot/tree/main/docs/context), Japanese):
+
+- *Camera*: the D435i is mounted on the robot's head with a 3D-printed bracket and streams to ROS; plane detection runs on its depth images (2026-10-04). The simulated depth noise presets are fitted to these images.
+- *Objects*: earlier versions of the object recognition were compared on photos of real products (2026-10-11 to 10-18). The timing of the current pipeline above is measured on simulation images.
+- *Speech*: the models run on the DGX Spark and on a laptop GPU. From the end of speech to the transcript took 0.37–0.40 s in English (2026-11-01). This was tested with synthetic speech and a laptop microphone, not yet with human voices, the robot's microphone or background noise.
 
 ## Requirements
 
