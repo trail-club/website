@@ -11,15 +11,19 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  // The 404 page: it has no URL of its own, so no canonical / hreflang links and the
+  // language switch goes to the other home page.
+  notFound?: boolean;
 }
 
-const { lang, title, description, image } = Astro.props;
+const { lang, title, description, image, notFound = false } = Astro.props;
 const site = await getSite();
 const fullTitle = title ? `${title} | ${site.team_name}` : `${site.team_name} — ${site.league}`;
 const desc = description ?? pick(lang, site, "tagline") ?? `${site.team_name}: ${site.league}`;
-const rest = stripLang(Astro.url.pathname);
+const path = stripLang(Astro.url.pathname);
+const rest = notFound ? "/" : path;
 const otherLang: Lang = lang === "en" ? "ja" : "en";
-const current = rest.replace(/\/$/, "") || "/";
+const current = path.replace(/\/$/, "") || "/";
 const ogImage = new URL(image ?? site.og_image ?? site.team_photo ?? site.robot_photo ?? "/images/sobits-rcjo2026.png", Astro.site);
 const favicon = site.favicon ?? "/brand/favicon.svg";
 // Brand assets still missing (listed in the footer while placeholders are on)
@@ -41,9 +45,15 @@ const links = [
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     {(site.noindex || showPlaceholders) && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <link rel="alternate" hreflang="en" href={new URL(localePath("en", rest), Astro.site)} />
-    <link rel="alternate" hreflang="ja" href={new URL(localePath("ja", rest), Astro.site)} />
+    {
+      !notFound && (
+        <>
+          <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+          <link rel="alternate" hreflang="en" href={new URL(localePath("en", rest), Astro.site)} />
+          <link rel="alternate" hreflang="ja" href={new URL(localePath("ja", rest), Astro.site)} />
+        </>
+      )
+    }
     <link rel="icon" href={favicon} type={favicon.endsWith(".svg") ? "image/svg+xml" : undefined} />
     {site.apple_touch_icon && <link rel="apple-touch-icon" href={site.apple_touch_icon} />}
     <meta property="og:title" content={fullTitle} />

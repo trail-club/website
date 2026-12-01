@@ -94,6 +94,7 @@ design/logo/scripts/run.sh
 
 `main` に merge すると GitHub Actions（`.github/workflows/deploy.yml`）が build して GitHub Pages に公開する。
 PR では `.github/workflows/check.yml` が内容チェック、build、リンク切れチェックを行う。
+`software.yaml` のリポジトリが private の間は、内容チェックは「未入力」として知らせるだけで失敗しない（`STRICT_CONTENT` が `true` なら失敗する）。リンク切れチェックは `.lycheeignore` に書いた URL を見ない。リポジトリを public にしたら `.lycheeignore` からその行を消す。
 締切前はリポジトリの変数 `STRICT_CONTENT` を `true` にすると、未記入の項目があれば PR が失敗する。
 
 ### 検索エンジンに載せない（未完成の間）
