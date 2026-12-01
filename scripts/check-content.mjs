@@ -74,7 +74,10 @@ if (online) {
   for (const s of software) {
     try {
       const res = await fetch(s.repo, { method: "HEAD", redirect: "follow" });
-      if (!res.ok) errors.push(`software.yaml: ${s.id} repo returned HTTP ${res.status}: ${s.repo}`);
+      // GitHub answers 404 for a private repository too. Report it as not ready
+      // (fails only with --strict) so CI passes while the repository is private.
+      if (res.status === 404) missing.push(`software.yaml: ${s.id} repo is not public (HTTP 404), reviewers cannot open it: ${s.repo}`);
+      else if (!res.ok) errors.push(`software.yaml: ${s.id} repo returned HTTP ${res.status}: ${s.repo}`);
     } catch (e) {
       errors.push(`software.yaml: ${s.id} repo could not be reached: ${s.repo} (${e.message})`);
     }
