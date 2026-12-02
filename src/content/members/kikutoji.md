@@ -1,7 +1,7 @@
 ---
 name: "Junkou Kikutoji"
 name_ja: "纐纈 淳晃"
-roles: [member]
+roles: [alumni]
 squad: navigation
 position: "4th-year undergraduate"
 position_ja: "学部4年"

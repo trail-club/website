@@ -1,7 +1,7 @@
 ---
 name: "Kosei Kubo"
 name_ja: "久保 厚誠"
-roles: [member]
+roles: [alumni]
 squad: perception
 position: "4th-year undergraduate"
 position_ja: "学部4年"
