@@ -1,7 +1,7 @@
 ---
 name: "Hiroki Watanabe"
 name_ja: "渡部 洋己"
-roles: [member]
+roles: [alumni]
 squad: manipulation
 position: "5th-year undergraduate"
 position_ja: "学部5年"
