@@ -18,6 +18,11 @@ const key = [
 ] as const satisfies readonly { role: string; label: UiKey }[];
 const current = members.filter((m) => !m.data.roles.includes("alumni"));
 const alumni = withRole("alumni");
+// Current members and alumni use the same cards.
+const groups: { label: UiKey; list: typeof members }[] = [
+  { label: "team.members", list: current },
+  { label: "team.alumni", list: alumni },
+];
 const affiliation = pick(lang, site, "affiliation");
 const name = (m: (typeof members)[number]) => displayName(lang, m);
 ---
@@ -61,45 +66,34 @@ const name = (m: (typeof members)[number]) => displayName(lang, m);
     }
 
     {
-      current.length > 0 && (
-        <section>
-          <h2>{t(lang, "team.members")}</h2>
-          <ul class="members">
-            {current.map((m) => (
-              <li class="member">
-                {m.data.photo ? (
-                  <img src={m.data.photo} alt="" width="96" height="96" loading="lazy" />
-                ) : (
-                  <span class="initials" aria-hidden="true">{m.data.name.split(/\s+/).map((s) => s[0]).join("").slice(0, 2)}</span>
-                )}
-                <div>
-                  <div class="name">{m.data.url ? <a href={m.data.url}>{name(m)}</a> : name(m)}</div>
-                  {pick(lang, m.data, "position") && <div class="muted small">{pick(lang, m.data, "position")}</div>}
-                  {m.data.squad && <div class="small">{t(lang, `squad.${m.data.squad}` as UiKey)}</div>}
-                  {m.data.github && <a class="small" href={`https://github.com/${m.data.github}`}>@{m.data.github}</a>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      current.length === 0 && showPlaceholders && (
-        <section>
-          <h2>{t(lang, "team.members")}</h2>
-          <Placeholder req="members" />
-        </section>
-      )
-    }
-
-    {
-      alumni.length > 0 && (
-        <section>
-          <h2>{t(lang, "team.alumni")}</h2>
-          <p>{alumni.map(name).join(", ")}</p>
-        </section>
+      groups.map((g) =>
+        g.list.length > 0 ? (
+          <section>
+            <h2>{t(lang, g.label)}</h2>
+            <ul class="members">
+              {g.list.map((m) => (
+                <li class="member">
+                  {m.data.photo ? (
+                    <img src={m.data.photo} alt="" width="96" height="96" loading="lazy" />
+                  ) : (
+                    <span class="initials" aria-hidden="true">{m.data.name.split(/\s+/).map((s) => s[0]).join("").slice(0, 2)}</span>
+                  )}
+                  <div>
+                    <div class="name">{m.data.url ? <a href={m.data.url}>{name(m)}</a> : name(m)}</div>
+                    {pick(lang, m.data, "position") && <div class="muted small">{pick(lang, m.data, "position")}</div>}
+                    {m.data.squad && <div class="small">{t(lang, `squad.${m.data.squad}` as UiKey)}</div>}
+                    {m.data.github && <a class="small" href={`https://github.com/${m.data.github}`}>@{m.data.github}</a>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : g.label === "team.members" && showPlaceholders ? (
+          <section>
+            <h2>{t(lang, g.label)}</h2>
+            <Placeholder req="members" />
+          </section>
+        ) : null,
       )
     }
   </div>
