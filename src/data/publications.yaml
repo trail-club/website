@@ -1,6 +1,7 @@
 # S-W2: publications from the last 5 years, with download links.
 # Put PDFs in public/papers/ and set `pdf: /papers/<file>.pdf`.
 # `scripts/check-content.mjs` fails if a listed PDF file does not exist.
+# Papers other than the TDP are taken from https://trail.t.u-tokyo.ac.jp/publication/
 #
 # - id: trail-tdp-2027
 #   title: "TRAIL@Home 2027 Team Description Paper"
@@ -15,4 +16,53 @@
 #       author = {First Author and Second Author},
 #       year   = {2026}
 #     }
-[]
+- id: kawaharazuka2024review
+  title: "Real-world robot applications of foundation models: a review"
+  authors: ["Kento Kawaharazuka", "Tatsuya Matsushima", "Andrew Gambardella", "Jiaxian Guo", "Chris Paxton", "Andy Zeng"]
+  venue: "Advanced Robotics"
+  year: 2024
+  type: journal
+  doi: 10.1080/01691864.2024.2408593
+- id: oxe2024
+  title: "Open X-Embodiment: Robotic Learning Datasets and RT-X Models"
+  authors: ["Open X-Embodiment Collaboration"]
+  venue: "ICRA 2024 (Best Paper Award)"
+  year: 2024
+  type: conference
+  doi: 10.1109/ICRA57147.2024.10611477
+- id: kuroki2024gendom
+  title: "GenDOM: Generalizable One-shot Deformable Object Manipulation with Parameter-Aware Policy"
+  authors: ["So Kuroki", "Jiaxian Guo", "Tatsuya Matsushima", "Takuya Okubo", "Masato Kobayashi", "Yuya Ikeda", "Ryosuke Takanami", "Paul Yoo", "Yutaka Matsuo", "Yusuke Iwasawa"]
+  venue: "ICRA 2024"
+  year: 2024
+  type: conference
+  url: https://arxiv.org/abs/2309.09051
+- id: shirasaka2024srgpsr
+  title: "Self-Recovery Prompting: Promptable General Purpose Service Robot System with Foundation Models and Self-Recovery"
+  authors: ["Mimo Shirasaka", "Tatsuya Matsushima", "Soshi Tsunashima", "Yuya Ikeda", "Aoi Horo", "So Ikoma", "Chikaha Tsuji", "Hikaru Wada", "Tsunekazu Omija", "Dai Komukai", "Yutaka Matsuo", "Yusuke Iwasawa"]
+  venue: "ICRA 2024"
+  year: 2024
+  type: conference
+  url: https://arxiv.org/abs/2309.14425
+- id: kuroki2023genorm
+  title: "GenORM: Generalizable One-shot Rope Manipulation with Parameter-Aware Policy"
+  authors: ["So Kuroki", "Jiaxian Guo", "Tatsuya Matsushima", "Takuya Okubo", "Masato Kobayashi", "Yuya Ikeda", "Ryosuke Takanami", "Paul Yoo", "Yutaka Matsuo", "Yusuke Iwasawa"]
+  venue: "arXiv preprint"
+  year: 2023
+  type: preprint
+  url: https://arxiv.org/abs/2306.09872
+- id: kuroki2023collective
+  title: "Collective Intelligence for 2D Push Manipulations With Mobile Robots"
+  authors: ["So Kuroki", "Tatsuya Matsushima", "Jumpei Arima", "Hiroki Furuta", "Yutaka Matsuo", "Shixiang Shane Gu", "Yujin Tang"]
+  venue: "IEEE Robotics and Automation Letters (presented at IROS 2023)"
+  year: 2023
+  type: journal
+  doi: 10.1109/LRA.2023.3261751
+  url: https://sites.google.com/view/ciom/home
+- id: matsushima2022wrs
+  title: "World robot challenge 2020 – partner robot: a data-driven approach for room tidying with mobile manipulator"
+  authors: ["Tatsuya Matsushima", "Yuki Noguchi", "Jumpei Arima", "Toshiki Aoki", "Yuki Okita", "Yuya Ikeda", "Koki Ishimoto", "Shohei Taniguchi", "Yuki Yamashita", "Shoichi Seto", "Shixiang Shane Gu", "Yusuke Iwasawa", "Yutaka Matsuo"]
+  venue: "Advanced Robotics"
+  year: 2022
+  type: journal
+  doi: 10.1080/01691864.2022.2114297
