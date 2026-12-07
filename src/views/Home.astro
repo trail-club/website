@@ -30,7 +30,7 @@ const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dat
         {!affiliation && <Placeholder req="affiliation" variant="inline" />}
         {tagline && <p class="lead">{tagline}</p>}
         {!tagline && <Placeholder req="tagline" variant="inline" />}
-        <p class="robot">Robot: <a href={localePath(lang, "/robot")}>{site.robot_name}</a></p>
+        <p class="robot">{t(lang, "home.qualificationRobot")}: <a href={localePath(lang, "/robot")}>{site.robot_name}</a></p>
       </div>
       {
         heroImage ? (
@@ -45,12 +45,15 @@ const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dat
   <div class="container page">
     {
       (site.qualification_video || showPlaceholders) && (
-        <section>
+        <section id="qualification-video">
           <h2 class="first">{t(lang, "home.video")}</h2>
           {site.qualification_video ? (
-            <div class="video">
-              <iframe src={youtubeEmbed(site.qualification_video)} title={t(lang, "home.video")} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
-            </div>
+            <>
+              <div class="video">
+                <iframe src={youtubeEmbed(site.qualification_video)} title={t(lang, "home.video")} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
+              </div>
+              <p><a href={`https://www.youtube.com/watch?v=${encodeURIComponent(site.qualification_video)}`}>{t(lang, "home.watchVideo")}</a></p>
+            </>
           ) : (
             <Placeholder req="video" variant="media" />
           )}

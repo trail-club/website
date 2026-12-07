@@ -1,11 +1,19 @@
 ---
-title: AhaRobot
-description: A dual-arm mobile manipulator for domestic service tasks, based on the open-source Astra robot.
+title: Toyota HSR and AhaRobot
+description: The Toyota HSR is our 2027 RoboCup@Home OPL entry. AhaRobot is a separate research platform.
 ---
 
-<!-- Keep this page consistent with the TDP annex (S-T3). Update when the hardware changes. -->
+## Toyota HSR (2027 qualification)
 
-## Hardware
+The Toyota Human Support Robot (HSR) is the only robot registered for our 2027 RoboCup@Home OPL qualification. Our [qualification video](/#qualification-video) shows the HSR at RoboCup Japan Open 2026.
+
+The competition system uses a shared library of skills for speech, navigation, object recognition, person search, grasping and placing.
+
+## AhaRobot (research platform)
+
+AhaRobot is our open-source dual-arm mobile manipulator for domestic service research. It is not part of our 2027 qualification entry.
+
+### Hardware
 
 | Part | Specification |
 | --- | --- |
@@ -18,12 +26,12 @@ description: A dual-arm mobile manipulator for domestic service tasks, based on 
 
 The mechanical design is derived from the open-source [Astra](https://github.com/trail-club/Astra_Hardwares) robot.
 
-## Software
+### Software
 
 The software runs on Ubuntu 24.04 with ROS 2 Jazzy, and is developed and tested in Gazebo Harmonic.
 See [Software](/software/) for the packages and how to use them.
 
-## Abilities
+### Abilities
 
 - Navigation: mapping, localization and path planning (slam_toolbox, AMCL, Nav2)
 - Manipulation: motion planning for the arms (MoveIt 2)
