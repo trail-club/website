@@ -59,6 +59,8 @@ const photos = all.filter((m) => m.data.kind === "photo");
 </Base>
 
 <style>
+  /* show the whole photo in the 16:9 tile (the HSR photo is portrait) */
+  .media-grid :global(.fig.crop img) { object-fit: contain; background: var(--bg-subtle); }
   .media-grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
   /* video tiles; photo tiles use <Figure> */
   figure { margin: 0; }

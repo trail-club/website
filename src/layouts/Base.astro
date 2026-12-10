@@ -24,7 +24,7 @@ const path = stripLang(Astro.url.pathname);
 const rest = notFound ? "/" : path;
 const otherLang: Lang = lang === "en" ? "ja" : "en";
 const current = path.replace(/\/$/, "") || "/";
-const ogImage = new URL(image ?? site.og_image ?? site.team_photo ?? site.robot_photo ?? "/images/sobits-rcjo2026.png", Astro.site);
+const ogImage = new URL(image ?? site.og_image ?? site.team_photo ?? site.robot_photo ?? "/images/hsr.jpg", Astro.site);
 const favicon = site.favicon ?? "/brand/favicon.svg";
 // Brand assets still missing (listed in the footer while placeholders are on)
 const missingBrand = missingFields("brand", site).map((f) => f.ja ?? f.key);
