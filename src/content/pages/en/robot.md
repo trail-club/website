@@ -8,7 +8,7 @@ description: The Toyota HSR is our 2027 RoboCup@Home OPL entry. AhaRobot is a se
 The Toyota Human Support Robot (HSR) is the only robot registered for our 2027 RoboCup@Home OPL qualification. Our [qualification video](/#qualification-video) shows the HSR at RoboCup Japan Open 2026.
 
 The competition system uses a shared library of skills for speech, navigation, object recognition, person search, grasping and placing.
-See [Research](/research/) for how it works.
+See [Approach](/research/) for how it works.
 
 | Part | Specification |
 | --- | --- |

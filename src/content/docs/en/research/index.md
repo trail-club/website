@@ -1,6 +1,6 @@
 ---
-title: Research
-description: How team TRAIL Club builds household service robots on general-purpose foundation models.
+title: Approach
+description: How our system on the Toyota HSR uses general-purpose foundation models for household tasks.
 ---
 
 <!--
@@ -24,6 +24,11 @@ Two rules guide how we use foundation models in it.
 
 1. **Tell the model what is known about the arena.** The published names, rooms, furniture and object categories are put into the prompts and restrict the outputs. The model's general knowledge is used to interpret what it hears and sees, while its answers stay within the arena's vocabulary.
 2. **Check every output that leads to a physical action.** Before the robot acts, a model's output is checked by a schema, by the operator, or by a second model that looks at the result.
+
+## Related research
+
+Our earlier competition systems came out of this line of work: a data-driven room-tidying system with a mobile manipulator at WRS 2020 ([Advanced Robotics, 2022](https://doi.org/10.1080/01691864.2022.2114297)) and a foundation-model system for GPSR ([Self-Recovery Prompting, ICRA 2024](https://arxiv.org/abs/2309.14425)).
+More papers are listed on [Publications](/publications/).
 
 ## Contributions to the community
 

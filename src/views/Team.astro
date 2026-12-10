@@ -32,6 +32,7 @@ const name = (m: (typeof members)[number]) => displayName(lang, m);
     <h1>{t(lang, "team.title")}</h1>
     {affiliation && <p class="lead">{affiliation}</p>}
     {!affiliation && <Placeholder req="affiliation" variant="inline" />}
+    {site.previous_site && <p class="muted">{t(lang, "team.previous")} <a href={site.previous_site}>{site.previous_site.replace(/^https?:\/\/|\/$/g, "")}</a></p>}
 
     <div class="team-photo">
       {

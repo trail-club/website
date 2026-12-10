@@ -38,6 +38,11 @@ const site = defineCollection({
     og_image: optText,
     // YouTube video id of the qualification video (the part after v=)
     qualification_video: optText,
+    // Website the team used until 2026 (lab-wide TRAIL site) and its yearly qualification pages
+    previous_site: optUrl,
+    previous_applications: z
+      .array(z.object({ year: z.number().int(), title: z.string(), url: z.url() }))
+      .default([]),
     // true = ask search engines not to list the site (while it is unfinished)
     noindex: z.boolean().default(false),
     // true = show the "not filled in yet" boxes on the published site too (until submission)

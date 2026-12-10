@@ -8,7 +8,7 @@ description: RoboCup@Home 2027 OPL の資格審査に登録したロボットは
 RoboCup@Home 2027 OPL の資格審査に登録したロボットは、トヨタの Human Support Robot（HSR）1台です。[資格審査動画](/ja/#qualification-video)では、RoboCup Japan Open 2026 での HSR の動作を紹介しています。
 
 競技システムでは、音声認識、移動、物体認識、人の探索、物をつかむ・置く動作のための共通スキルを使っています。
-仕組みは[研究](/ja/research/)のページで紹介しています。
+仕組みは[手法](/ja/research/)のページで紹介しています。
 
 | 部位 | 仕様 |
 | --- | --- |
