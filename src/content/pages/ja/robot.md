@@ -1,6 +1,6 @@
 ---
 title: Toyota HSR と AhaRobot
-description: RoboCup@Home 2027 OPL の資格審査に登録したロボットは Toyota HSR です。AhaRobot は別の研究用ロボットです。
+description: RoboCup@Home 2027 OPL の資格審査に登録したロボットは Toyota HSR です。AhaRobot は登録していません。
 ---
 
 ## Toyota HSR（2027年資格審査）
@@ -25,7 +25,7 @@ RoboCup@Home 2027 OPL の資格審査に登録したロボットは、トヨタ�
 - マニピュレーション: VLM で確かめる把持*、置く動作*
 - ナビゲーション: emcl2、HSR のナビゲーション
 
-## AhaRobot（研究用ロボット）
+## AhaRobot
 
 AhaRobot は、開発者がハードウェア設計をオープンソースとして公開している低コストの双腕移動マニピュレータです（[プロジェクトのページ](https://aha-robot.github.io/)、[設計ファイル](https://github.com/hilookas/Astra_Hardwares)、[論文](https://arxiv.org/abs/2503.10070)）。私たちはこの設計をもとに、家庭内サービスの研究用に自分たちの AhaRobot を組み立てています。2027年の資格審査には登録していません。
 

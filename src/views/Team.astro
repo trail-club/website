@@ -32,7 +32,6 @@ const name = (m: (typeof members)[number]) => displayName(lang, m);
     <h1>{t(lang, "team.title")}</h1>
     {affiliation && <p class="lead">{affiliation}</p>}
     {!affiliation && <Placeholder req="affiliation" variant="inline" />}
-    {site.previous_site && <p class="muted">{t(lang, "team.previous")} <a href={site.previous_site}>{site.previous_site.replace(/^https?:\/\/|\/$/g, "")}</a></p>}
 
     <div class="team-photo">
       {
@@ -97,6 +96,8 @@ const name = (m: (typeof members)[number]) => displayName(lang, m);
         ) : null,
       )
     }
+
+    {site.previous_site && <p class="previous muted">{t(lang, "team.previous")} <a href={site.previous_site}>{site.previous_site.replace(/^https?:\/\/|\/$/g, "")}</a></p>}
   </div>
 </Base>
 
@@ -111,4 +112,5 @@ const name = (m: (typeof members)[number]) => displayName(lang, m);
   .member img, .initials { width: 56px; height: 56px; border-radius: 50%; flex: none; object-fit: cover; }
   .initials { display: grid; place-items: center; background: var(--accent-subtle); color: var(--accent); font-weight: 700; }
   .name { font-weight: 600; }
+  .previous { margin-top: var(--space-8); }
 </style>
