@@ -40,7 +40,7 @@ AhaRobot is our dual-arm mobile manipulator for domestic service research. It is
 | Actuators | Feetech STS3215 serial bus servos, driven by an ESP32-based servo driver |
 | Computing | NVIDIA DGX Spark (vision-language models, segmentation, speech recognition) and a laptop with an NVIDIA RTX 5090 |
 
-The mechanical design is derived from the open-source [Astra](https://github.com/trail-club/Astra_Hardwares) robot.
+The mechanical design is based on the hardware design that the [AhaRobot](https://aha-robot.github.io/) authors published as open source ([hardware files](https://github.com/hilookas/Astra_Hardwares), [paper](https://arxiv.org/abs/2503.10070)).
 
 ### Software
 

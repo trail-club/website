@@ -40,7 +40,7 @@ AhaRobot は、家庭内サービスの研究向けに開発している双腕�
 | アクチュエータ | Feetech STS3215 シリアルバスサーボ。ESP32 のサーボドライバで駆動 |
 | 計算機 | NVIDIA DGX Spark（視覚言語モデル、セグメンテーション、音声認識）と NVIDIA RTX 5090 搭載のノート PC |
 
-機構はオープンソースのロボット [Astra](https://github.com/trail-club/Astra_Hardwares) をもとにしています。
+機構は、[AhaRobot](https://aha-robot.github.io/) の開発者がオープンソースとして公開しているハードウェア設計（[設計ファイル](https://github.com/hilookas/Astra_Hardwares)、[論文](https://arxiv.org/abs/2503.10070)）をもとにしています。
 
 ### ソフトウェア
 
