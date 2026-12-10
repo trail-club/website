@@ -27,7 +27,7 @@ RoboCup@Home 2027 OPL の資格審査に登録したロボットは、トヨタ�
 
 ## AhaRobot（研究用ロボット）
 
-AhaRobot は、家庭内サービスの研究向けに開発している双腕移動マニピュレータです。2027年の資格審査には登録していません。
+AhaRobot は、開発者がハードウェア設計をオープンソースとして公開している低コストの双腕移動マニピュレータです（[プロジェクトのページ](https://aha-robot.github.io/)、[設計ファイル](https://github.com/hilookas/Astra_Hardwares)、[論文](https://arxiv.org/abs/2503.10070)）。私たちはこの設計をもとに、家庭内サービスの研究用に自分たちの AhaRobot を組み立てています。2027年の資格審査には登録していません。
 
 ### ハードウェア
 
@@ -39,8 +39,6 @@ AhaRobot は、家庭内サービスの研究向けに開発している双腕�
 | 頭部 | パン・チルト。Intel RealSense D435i（RGB-D カメラ）を搭載 |
 | アクチュエータ | Feetech STS3215 シリアルバスサーボ。ESP32 のサーボドライバで駆動 |
 | 計算機 | NVIDIA DGX Spark（視覚言語モデル、セグメンテーション、音声認識）と NVIDIA RTX 5090 搭載のノート PC |
-
-機構は、[AhaRobot](https://aha-robot.github.io/) の開発者がオープンソースとして公開しているハードウェア設計（[設計ファイル](https://github.com/hilookas/Astra_Hardwares)、[論文](https://arxiv.org/abs/2503.10070)）をもとにしています。
 
 ### ソフトウェア
 

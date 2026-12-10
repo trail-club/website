@@ -27,7 +27,7 @@ Software (our own components are marked with *):
 
 ## AhaRobot (research platform)
 
-AhaRobot is our dual-arm mobile manipulator for domestic service research. It is not part of our 2027 qualification entry.
+AhaRobot is a low-cost dual-arm mobile manipulator whose hardware design was published as open source by its developers ([project page](https://aha-robot.github.io/), [hardware files](https://github.com/hilookas/Astra_Hardwares), [paper](https://arxiv.org/abs/2503.10070)). We are building our own AhaRobot from this design for domestic service research. It is not part of our 2027 qualification entry.
 
 ### Hardware
 
@@ -39,8 +39,6 @@ AhaRobot is our dual-arm mobile manipulator for domestic service research. It is
 | Head | Pan / tilt head with an Intel RealSense D435i RGB-D camera |
 | Actuators | Feetech STS3215 serial bus servos, driven by an ESP32-based servo driver |
 | Computing | NVIDIA DGX Spark (vision-language models, segmentation, speech recognition) and a laptop with an NVIDIA RTX 5090 |
-
-The mechanical design is based on the hardware design that the [AhaRobot](https://aha-robot.github.io/) authors published as open source ([hardware files](https://github.com/hilookas/Astra_Hardwares), [paper](https://arxiv.org/abs/2503.10070)).
 
 ### Software
 
