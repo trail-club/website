@@ -9,7 +9,6 @@ export const PAGES = [
   { path: "/robot", key: "nav.robot", card: "card.robot" },
   { path: "/research", key: "nav.research", card: "card.research" },
   { path: "/publications", key: "nav.publications", card: "card.publications" },
-  { path: "/software", key: "nav.software", card: "card.software" },
   { path: "/achievements", key: "nav.achievements", card: "card.achievements" },
   { path: "/media", key: "nav.media" },
   { path: "/contact", key: "nav.contact" },

@@ -57,7 +57,7 @@ export const REQUIREMENTS = {
   },
   robotPhoto: {
     label: "実機ロボットの写真",
-    note: "組み上がった AhaRobot の全身。TDP の写真と同じ構成にする（S-T3）",
+    note: "登録したロボット（Toyota HSR）の全身。TDP の写真と同じロボットにする（S-T3）",
     edit: "public/images/ に置き、src/data/site.yaml → robot_photo",
     criterion: "S-W1",
     fields: [{ key: "robot_photo", why: "photo of the real robot", file: true }],
