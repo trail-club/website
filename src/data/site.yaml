@@ -4,7 +4,7 @@
 - id: main
   team_name: TRAIL Club
   # 検索エンジンに載せない（未完成の間）。内容が揃ったら false にする。
-  noindex: false
+  noindex: true
   # 公開サイトにも「未入力」の枠を出す（提出前まで）。審査の前に必ず false にする。
   show_placeholders: false
   league: RoboCup@Home Open Platform League (OPL)
