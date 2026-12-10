@@ -28,12 +28,11 @@ npm run check:strict   # 埋まっていない項目があれば失敗する（�
 | チーム名・所属・連絡先・チーム写真・資格審査動画 | `src/data/site.yaml` |
 | メンバー（1人1ファイル） | `src/content/members/<name>.md`（`_template.md` をコピー） |
 | 論文・TDP | `src/data/publications.yaml` と `public/papers/*.pdf` |
-| 公開リポジトリ | `src/data/software.yaml` |
+| 公開リポジトリ（今は無し。Software ページも出していない） | `src/data/software.yaml` |
 | 大会成績 | `src/data/achievements.yaml` |
 | 写真・動画 | `src/data/media.yaml` と `public/images/` |
 | ロボットの説明 | `src/content/pages/{en,ja}/robot.md` |
-| 手法の説明（一般向け） | `src/content/pages/{en,ja}/robot.md` の Approach の節 |
-| パッケージの解説 | `src/content/docs/{en,ja}/software/*.md` |
+| 研究の解説 | `src/content/docs/{en,ja}/research/*.md` |
 | お知らせ | `src/content/news/{en,ja}/*.md` |
 | 色・フォント・余白 | `src/styles/tokens.css` |
 | ナビやボタンの文言 | `src/lib/i18n.ts` |
@@ -95,7 +94,7 @@ design/logo/scripts/run.sh
 
 `main` に merge すると GitHub Actions（`.github/workflows/deploy.yml`）が build して GitHub Pages に公開する。
 PR では `.github/workflows/check.yml` が内容チェック、build、リンク切れチェックを行う。
-`software.yaml` のリポジトリが private の間は、内容チェックは「未入力」として知らせるだけで失敗しない（`STRICT_CONTENT` が `true` なら失敗する）。リンク切れチェックは `.lycheeignore` に書いた URL を見ない。リポジトリを public にしたら `.lycheeignore` からその行を消す。
+HSR・AhaRobot のソフトウェアは公開しない方針なので、`software.yaml` は空で、Software ページはナビに出していない。リンク切れチェックは `.lycheeignore` に書いた URL を見ない。
 締切前はリポジトリの変数 `STRICT_CONTENT` を `true` にすると、未記入の項目があれば PR が失敗する。
 
 ### 検索エンジンに載せない（未完成の間）

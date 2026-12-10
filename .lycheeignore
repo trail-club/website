@@ -1,8 +1,4 @@
 # Links the PR link check (.github/workflows/check.yml) skips.
-# AhaRobot is private for now, so GitHub answers 404. `npm run check:content -- --online`
-# still reports it as not public. Remove this line once the repository is public.
-^https://github\.com/trail-club/AhaRobot
-
 # Taylor & Francis (DOI prefix 10.1080, e.g. Advanced Robotics) answers 403 to any
 # non-browser request, so these DOIs fail the link check even though they resolve.
 ^https://doi\.org/10\.1080/

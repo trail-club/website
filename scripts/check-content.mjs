@@ -65,7 +65,7 @@ if (!pubs.some((p) => p.type === "tdp")) missing.push("publications.yaml: no TDP
 
 // --- software (S-W3, S-W4) ---
 const software = readYaml("src/data/software.yaml");
-if (software.length === 0) missing.push("software.yaml: no repositories");
+// No repositories is allowed: the team does not publish its robots' software (see software.yaml).
 for (const s of software) {
   if (!s.docs) missing.push(`software.yaml: ${s.id} has no docs link`);
   if (/TODO/i.test(String(s.license))) missing.push(`software.yaml: ${s.id} license is not decided`);
