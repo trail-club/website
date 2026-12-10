@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="DejaVu Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="10" y="10" width="1180" height="160" rx="10" fill="#fafafa" stroke="#bbb" stroke-width="1"/>
+<text x="22" y="30" font-size="13" font-weight="bold" fill="#777">Command understanding</text>
+<rect x="10" y="185" width="1180" height="140" rx="10" fill="#fafafa" stroke="#bbb" stroke-width="1"/>
+<text x="22" y="205" font-size="13" font-weight="bold" fill="#777">Task execution</text>
+<rect x="10" y="340" width="1180" height="165" rx="10" fill="#fafafa" stroke="#bbb" stroke-width="1"/>
+<text x="22" y="360" font-size="13" font-weight="bold" fill="#777">Perception and action</text>
+<rect x="10" y="520" width="1180" height="90" rx="10" fill="#fafafa" stroke="#bbb" stroke-width="1"/>
+<text x="22" y="540" font-size="13" font-weight="bold" fill="#777">Sensors (HSR)</text>
+<rect x="30" y="70" width="130" height="60" rx="6" fill="#ffffff" stroke="#555" stroke-width="1.4"/>
+<text x="95.0" y="106.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#222">Microphone</text>
+<rect x="195" y="70" width="140" height="60" rx="6" fill="#e3e8f0" stroke="#555" stroke-width="1.4"/>
+<text x="265.0" y="90.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Silero VAD</text>
+<text x="265.0" y="109.5" text-anchor="middle" font-size="13" fill="#444">speech segments</text>
+<rect x="370" y="70" width="150" height="60" rx="6" fill="#f6d5d5" stroke="#555" stroke-width="1.4"/>
+<text x="445.0" y="90.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Whisper</text>
+<text x="445.0" y="109.5" text-anchor="middle" font-size="13" fill="#444">vocabulary prompt</text>
+<rect x="555" y="70" width="190" height="60" rx="6" fill="#e3e8f0" stroke="#555" stroke-width="1.4"/>
+<text x="650.0" y="90.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Confirmation</text>
+<text x="650.0" y="109.5" text-anchor="middle" font-size="13" fill="#444">display + hand tap</text>
+<rect x="780" y="62" width="230" height="76" rx="6" fill="#f6d5d5" stroke="#555" stroke-width="1.4"/>
+<text x="895.0" y="83.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">LLM planner</text>
+<text x="895.0" y="102.0" text-anchor="middle" font-size="13" fill="#444">structured output,</text>
+<text x="895.0" y="118.0" text-anchor="middle" font-size="13" fill="#444">typed schema of 23 skills</text>
+<rect x="1035" y="70" width="145" height="60" rx="6" fill="#e3e8f0" stroke="#555" stroke-width="1.4"/>
+<text x="1107.5" y="90.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">Plan read</text>
+<text x="1107.5" y="109.5" text-anchor="middle" font-size="13" fill="#444">aloud to operator</text>
+<polyline points="160,100 193,100" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="335,100 368,100" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="520,100 553,100" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="745,100 778,100" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="1010,100 1033,100" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="370" y="24" width="640" height="30" rx="6" fill="#fff8e1" stroke="#555" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="690.0" y="45.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#222">Arena knowledge: names, rooms, furniture, object categories</text>
+<polyline points="445,54 445,68" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)" stroke-dasharray="5,4"/>
+<polyline points="895,54 895,60" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)" stroke-dasharray="5,4"/>
+<rect x="700" y="211" width="480" height="46" rx="6" fill="#e3e8f0" stroke="#555" stroke-width="1.4"/>
+<text x="940.0" y="240.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">Task programs</text>
+<text x="940" y="252" text-anchor="middle" font-size="12.5" fill="#444"></text>
+<rect x="30" y="270" width="1150" height="48" rx="6" fill="#e3e8f0" stroke="#555" stroke-width="1.4"/>
+<text x="605.0" y="300.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#222"></text>
+<text x="190" y="300" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Skill library</text>
+<text x="720" y="299" text-anchor="middle" font-size="13" fill="#444">go_to_location, speak, find_objects, find_person, pick, place, guide, follow_person, judge_with_vlm, ...</text>
+<polyline points="895,138 895,211" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="905" y="182" text-anchor="start" font-size="12.5" font-style="italic" fill="#333">plan (skill sequence)</text>
+<polyline points="940,259 940,268" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="40" y="242" font-size="13" fill="#444">GPSR, HRI, Pick and Place, Doing Laundry: one task program per task</text>
+<rect x="30" y="385" width="200" height="85" rx="6" fill="#f6d5d5" stroke="#555" stroke-width="1.4"/>
+<text x="130.0" y="410.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">SAM 3</text>
+<text x="130.0" y="429.5" text-anchor="middle" font-size="13" fill="#444">text-prompted</text>
+<text x="130.0" y="445.5" text-anchor="middle" font-size="13" fill="#444">segmentation, 3D masks</text>
+<rect x="250" y="385" width="200" height="85" rx="6" fill="#e3e8f0" stroke="#555" stroke-width="1.4"/>
+<text x="350.0" y="410.5" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">Person perception</text>
+<text x="350.0" y="429.5" text-anchor="middle" font-size="13" fill="#444">face detection, body pose</text>
+<text x="350.0" y="445.5" text-anchor="middle" font-size="13" fill="#444">(posture, gesture, pointing)</text>
+<rect x="470" y="385" width="240" height="85" rx="6" fill="#f6d5d5" stroke="#555" stroke-width="1.4"/>
+<text x="590.0" y="410.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">VLM checks</text>
+<text x="590.0" y="429.5" text-anchor="middle" font-size="13" fill="#444">grasp verification, shelf</text>
+<text x="590.0" y="445.5" text-anchor="middle" font-size="13" fill="#444">choice, person attributes</text>
+<rect x="730" y="385" width="200" height="85" rx="6" fill="#e3e8f0" stroke="#555" stroke-width="1.4"/>
+<text x="830.0" y="410.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Grasp and place</text>
+<text x="830.0" y="429.5" text-anchor="middle" font-size="13" fill="#444">re-detect before grasp,</text>
+<text x="830.0" y="445.5" text-anchor="middle" font-size="13" fill="#444">retry if VLM check fails</text>
+<rect x="950" y="385" width="230" height="85" rx="6" fill="#e3e8f0" stroke="#555" stroke-width="1.4"/>
+<text x="1065.0" y="410.5" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Navigation</text>
+<text x="1065.0" y="429.5" text-anchor="middle" font-size="13" fill="#444">emcl2 localization,</text>
+<text x="1065.0" y="445.5" text-anchor="middle" font-size="13" fill="#444">HSR navigation stack</text>
+<polyline points="200,318 200,383" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="350,318 350,383" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="560,318 560,383" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="830,318 830,383" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="1065,318 1065,383" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="620,383 620,320" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="628" y="358" text-anchor="start" font-size="12.5" font-style="italic" fill="#333">decision</text>
+<rect x="60" y="545" width="300" height="50" rx="6" fill="#ffffff" stroke="#555" stroke-width="1.4"/>
+<text x="210.0" y="576.0" text-anchor="middle" font-size="16" font-weight="normal" fill="#222">Head RGB-D camera</text>
+<rect x="470" y="545" width="240" height="50" rx="6" fill="#ffffff" stroke="#555" stroke-width="1.4"/>
+<text x="590.0" y="576.0" text-anchor="middle" font-size="16" font-weight="normal" fill="#222">Hand camera</text>
+<rect x="950" y="545" width="230" height="50" rx="6" fill="#ffffff" stroke="#555" stroke-width="1.4"/>
+<text x="1065.0" y="576.0" text-anchor="middle" font-size="16" font-weight="normal" fill="#222">2D LiDAR</text>
+<polyline points="200,545 200,472" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="280,545 280,472" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="340,545 340,512 530,512 530,472" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="590,545 590,472" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="1065,545 1065,472" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="760" y="560" width="22" height="16" fill="#f6d5d5" stroke="#555"/><text x="790" y="573" font-size="13" fill="#333">Foundation model</text>
+<rect x="760" y="582" width="22" height="16" fill="#e3e8f0" stroke="#555"/><text x="790" y="595" font-size="13" fill="#333">Own software</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1NjM5NWM5My0xN2M4LTQ0NDMtYTEyOS1iNTYyM2E4NWRmNmQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEFrR/w0cnJjLgZ45emCQg0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowYTE1ODQ2Ny0yMTljLTQzYTMtYTc0YS04MWNlYzZlNmIzMDdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNorKuzHeWIGYVkxWJT3porxQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggHIM414pmh4mFS/+QQedux9Wy5p//bQw91loV/nFdsBOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAD320p7cuKe5R+ZpyhiBCsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKhjxMa9bqXE6KTVp2kFnY8wejIK6Th7Rz0/kkM3kSe/ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSX7Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjU2Mzk1YzkzLTE3YzgtNDQ0My1hMTI5LWI1NjIzYTg1ZGY2ZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRhMTE1ZGEyLTk1NTUtNGJlMy04NGM3LWI1N2VjYTY1ZTdiM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAcgzjXimaHiYVL/5BB527H1bLmn/9tDD3WWhX+cV2wE6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggcKSo+koWLovmobCS10XvU7ep/jGmGPvpvNj6w5BsgjuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggvdfmpwf9W04wpDiR7xK1g9BZc0h65OhfJgaMBxKXM490Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMX5xKWZalJ++BZI9J07VNrqbGF8tU4el2pXCT4fw331hZY+UqFRiUTD+ZJRU4unmRIPW0BhyizRON9k/rWXXh4=</c2pa:manifest></metadata></svg>

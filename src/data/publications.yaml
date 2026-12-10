@@ -2,20 +2,21 @@
 # Put PDFs in public/papers/ and set `pdf: /papers/<file>.pdf`.
 # `scripts/check-content.mjs` fails if a listed PDF file does not exist.
 # Papers other than the TDP are taken from https://trail.t.u-tokyo.ac.jp/publication/
-#
-# - id: trail-tdp-2027
-#   title: "TRAIL@Home 2027 Team Description Paper"
-#   authors: ["First Author", "Second Author"]
-#   venue: "RoboCup@Home 2027"
-#   year: 2026
-#   type: tdp
-#   pdf: /papers/trail-tdp-2027.pdf
-#   bibtex: |
-#     @misc{trail2027tdp,
-#       title  = {TRAIL@Home 2027 Team Description Paper},
-#       author = {First Author and Second Author},
-#       year   = {2026}
-#     }
+
+- id: trail-club-tdp-2027
+  title: "TRAIL Club Team Description Paper for RoboCup@Home 2027 (Open Platform League)"
+  authors: ["Hiroaki Honda", "Tomotaka Hoshina", "Junkou Kikutoji", "Shun Kodaira", "Ryohei Kondo", "Kosei Kubo", "Kyoichiro Kuge", "Yuki Kumagai", "Hitoshi Kuniyoshi", "Haruto Nakamura", "Shogo Sunohara", "Mio Takeda", "Risako Tanaka", "Jinyu Tong", "Hiroki Watanabe", "Takuya Yasumura", "Kazuo Yokoi", "Taiki Miyanishi", "Yusuke Iwasawa", "Yutaka Matsuo"]
+  venue: "RoboCup@Home 2027 qualification, Team Description Paper"
+  year: 2026
+  type: tdp
+  pdf: /papers/trail-club-tdp-2027.pdf
+  bibtex: |
+    @misc{trailclub2027tdp,
+      title  = {{TRAIL Club} Team Description Paper for {RoboCup@Home} 2027 ({Open Platform League})},
+      author = {Honda, Hiroaki and Hoshina, Tomotaka and Kikutoji, Junkou and Kodaira, Shun and Kondo, Ryohei and Kubo, Kosei and Kuge, Kyoichiro and Kumagai, Yuki and Kuniyoshi, Hitoshi and Nakamura, Haruto and Sunohara, Shogo and Takeda, Mio and Tanaka, Risako and Tong, Jinyu and Watanabe, Hiroki and Yasumura, Takuya and Yokoi, Kazuo and Miyanishi, Taiki and Iwasawa, Yusuke and Matsuo, Yutaka},
+      howpublished = {RoboCup@Home 2027 qualification},
+      year   = {2026}
+    }
 - id: kawaharazuka2024review
   title: "Real-world robot applications of foundation models: a review"
   authors: ["Kento Kawaharazuka", "Tatsuya Matsushima", "Andrew Gambardella", "Jiaxian Guo", "Chris Paxton", "Andy Zeng"]

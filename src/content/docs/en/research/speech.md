@@ -1,18 +1,22 @@
 ---
-title: On-premise speech interaction
-description: Speech recognition and synthesis running on the team's own computers.
-order: 30
-draft: true
+title: Speech recognition with the arena's vocabulary
+description: Whisper with a prompt of names, places and objects, and a confirmation step before the robot acts.
+order: 10
 ---
 
 ## Problem
 
-<div class="placeholder">解こうとしている問題と、家庭用ロボットにとってなぜ大事か（一般向けに）</div>
+In RoboCup@Home, people give the robot spoken commands.
+The commands contain rare words, such as people's names and product names, and speakers have different accents.
+A single misheard word can send the robot to the wrong place or make it fetch the wrong object.
 
 ## Approach
 
-<div class="placeholder">手法: 発話区間検出、ターン検出、音声認識、音声合成（aha_perception の音声部分）</div>
+- Speech segments are detected with [Silero VAD](https://github.com/snakers4/silero-vad) and transcribed with Whisper.
+- Whisper accepts a text prompt. We give it the task vocabulary: the names, locations and object categories published for the arena. This improves recognition of rare words such as names and product names and reduces the effect of accents.
+- The robot shows the transcript on its display and asks the operator to confirm it by tapping the robot's hand before it plans anything.
+- The robot speaks with eSpeak (text-to-speech).
 
-## Results
+## Next step
 
-<div class="placeholder">結果: 数値、図、動画。大会や実験での成功率など</div>
+The confirmed command is passed to the [task planner](/research/task-planning/).

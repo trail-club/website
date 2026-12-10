@@ -8,6 +8,22 @@ description: RoboCup@Home 2027 OPL の資格審査に登録したロボットは
 RoboCup@Home 2027 OPL の資格審査に登録したロボットは、トヨタの Human Support Robot（HSR）1台です。[資格審査動画](/ja/#qualification-video)では、RoboCup Japan Open 2026 での HSR の動作を紹介しています。
 
 競技システムでは、音声認識、移動、物体認識、人の探索、物をつかむ・置く動作のための共通スキルを使っています。
+仕組みは[研究](/ja/research/)のページで紹介しています。
+
+| 部位 | 仕様 |
+| --- | --- |
+| ロボット | Toyota HSR |
+| 外部の計算機 | Lenovo Legion Pro 7 ノート PC（第14世代 Intel Core i9、NVIDIA GeForce RTX 4090 Laptop GPU）。HSR の背面に載せている |
+| クラウド | OpenAI API（計画に gpt-5.4-mini、VLM による確認に gpt-5.4）。ノート PC からインターネット経由で使う |
+
+ソフトウェア（* は自分たちで作ったもの）:
+
+- 基盤: ROS 1 Noetic、タスクのプログラムとスキルのライブラリ*
+- 音声: Silero VAD、Whisper、指示の確認*、eSpeak（音声合成）
+- 計画と VLM: OpenAI API の gpt-5.4-mini（計画）と gpt-5.4（VLM）、スキルを組み合わせる計画器*
+- 認識: SAM 3 のセグメンテーションサービス*、YOLO（顔の検出）、Keypoint R-CNN（体の姿勢）、ジェスチャと指さしの認識*、VLM による確認*、realtime_urdf_filter（深度画像からロボット自身を除く）
+- マニピュレーション: VLM で確かめる把持*、置く動作*
+- ナビゲーション: emcl2、HSR のナビゲーション
 
 ## AhaRobot（研究用ロボット）
 

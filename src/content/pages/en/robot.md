@@ -8,6 +8,22 @@ description: The Toyota HSR is our 2027 RoboCup@Home OPL entry. AhaRobot is a se
 The Toyota Human Support Robot (HSR) is the only robot registered for our 2027 RoboCup@Home OPL qualification. Our [qualification video](/#qualification-video) shows the HSR at RoboCup Japan Open 2026.
 
 The competition system uses a shared library of skills for speech, navigation, object recognition, person search, grasping and placing.
+See [Research](/research/) for how it works.
+
+| Part | Specification |
+| --- | --- |
+| Robot | Toyota HSR |
+| External computer | Lenovo Legion Pro 7 laptop (14th Gen. Intel Core i9, NVIDIA GeForce RTX 4090 Laptop GPU) mounted on the back of the HSR |
+| Cloud computing | OpenAI API (gpt-5.4-mini for planning, gpt-5.4 for VLM checks), accessed over the internet from the laptop |
+
+Software (our own components are marked with *):
+
+- Platform: ROS 1 Noetic; task programs and skill library*
+- Speech: Silero VAD, Whisper; command confirmation*; eSpeak (text-to-speech)
+- Planning and VLM: gpt-5.4-mini (planner) and gpt-5.4 (VLM) via the OpenAI API; skill-based planner*
+- Perception: SAM 3 segmentation service*, YOLO (face detection), Keypoint R-CNN (body pose); gesture and pointing recognition*, VLM checks*; realtime_urdf_filter (self-filtering of depth)
+- Manipulation: grasping with VLM verification*, placing*
+- Navigation: emcl2, HSR navigation stack
 
 ## AhaRobot (research platform)
 
