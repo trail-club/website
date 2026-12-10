@@ -32,7 +32,8 @@ npm run check:strict   # 埋まっていない項目があれば失敗する（�
 | 大会成績 | `src/data/achievements.yaml` |
 | 写真・動画 | `src/data/media.yaml` と `public/images/` |
 | ロボットの説明 | `src/content/pages/{en,ja}/robot.md` |
-| 研究・パッケージの解説 | `src/content/docs/{en,ja}/{research,software}/*.md` |
+| 手法の説明（一般向け） | `src/content/pages/{en,ja}/robot.md` の Approach の節 |
+| パッケージの解説 | `src/content/docs/{en,ja}/software/*.md` |
 | お知らせ | `src/content/news/{en,ja}/*.md` |
 | 色・フォント・余白 | `src/styles/tokens.css` |
 | ナビやボタンの文言 | `src/lib/i18n.ts` |
