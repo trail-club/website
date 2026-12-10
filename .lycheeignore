@@ -2,3 +2,8 @@
 # Taylor & Francis (DOI prefix 10.1080, e.g. Advanced Robotics) answers 403 to any
 # non-browser request, so these DOIs fail the link check even though they resolve.
 ^https://doi\.org/10\.1080/
+
+# The site's own absolute URLs (canonical, hreflang, og:url) point to the live site,
+# so pages added in a PR are 404 until it is merged. Internal links are relative and
+# are still checked against dist/ (--root-dir).
+^https://trail-club\.jp/
