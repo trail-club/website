@@ -14,7 +14,7 @@
   affiliation_url: https://weblab.t.u-tokyo.ac.jp/
   tagline: TRAIL Club develops robots that help people with everyday tasks at home, including the open-source AhaRobot research platform.
   tagline_ja: TRAIL Club は、オープンソースの研究用ロボット AhaRobot など、家庭での暮らしを支援するロボットを開発しています。
-  contact_email: ""          # TODO: contact address shown on the Contact page
+  contact_email: robocup@weblab.t.u-tokyo.ac.jp
   github: https://github.com/trail-club
   youtube: ""
   x: ""
