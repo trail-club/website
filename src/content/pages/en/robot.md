@@ -1,6 +1,6 @@
 ---
 title: Toyota HSR and AhaRobot
-description: The Toyota HSR is our 2027 RoboCup@Home OPL entry. AhaRobot is a separate research platform.
+description: The Toyota HSR is our 2027 RoboCup@Home OPL entry. AhaRobot is not part of the entry.
 ---
 
 ## Toyota HSR (2027 qualification)
@@ -25,7 +25,7 @@ Software (our own components are marked with *):
 - Manipulation: grasping with VLM verification*, placing*
 - Navigation: emcl2, HSR navigation stack
 
-## AhaRobot (research platform)
+## AhaRobot
 
 AhaRobot is a low-cost dual-arm mobile manipulator whose hardware design was published as open source by its developers ([project page](https://aha-robot.github.io/), [hardware files](https://github.com/hilookas/Astra_Hardwares), [paper](https://arxiv.org/abs/2503.10070)). We are building our own AhaRobot from this design for domestic service research. It is not part of our 2027 qualification entry.
 
