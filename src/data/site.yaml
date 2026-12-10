@@ -14,7 +14,7 @@
   affiliation_url: https://weblab.t.u-tokyo.ac.jp/
   tagline: TRAIL Club builds AhaRobot, a low-cost, open-source dual-arm mobile robot that helps people with everyday tasks at home.
   tagline_ja: TRAIL Club は、家庭での身の回りの手伝いをする低コスト・オープンソースの双腕移動ロボット AhaRobot を開発しています。
-  contact_email: ""          # TODO: contact address shown on the Contact page
+  contact_email: robocup@weblab.t.u-tokyo.ac.jp
   github: https://github.com/trail-club
   youtube: ""
   x: ""

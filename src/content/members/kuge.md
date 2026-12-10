@@ -1,7 +1,7 @@
 ---
 name: "Kyoichiro Kuge"
 name_ja: "久下 京一郎"
-roles: [member]
+roles: [leader, contact]
 squad: perception
 position: "4th-year undergraduate"
 position_ja: "学部4年"
