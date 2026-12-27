@@ -14,7 +14,8 @@
   --surface: #FFFFFF;
   --text: #14211F;
   --text-muted: #50615F;
-  --border: #DFDCCF;
+  --border: #DFDCCF;          /* dividing lines only */
+  --control-border: #8A8C82;  /* outlines of buttons: 3:1 or more on --bg */
   --accent: var(--brand-teal);
   --accent-text: #FFFFFF;
   --accent-subtle: #E1ECEB;
@@ -25,7 +26,7 @@
   --muted-badge: #6B7263;
   /* "not filled in yet" boxes are blue on purpose, so they never look like part of the design */
   --ph-bg: #EEF3FF;
-  --ph-border: #3B6FD8;
+  --ph-border: #3566CE;
   --ph-text: #1E3F8A;
 
   /* Latin text: Instrument Sans (self-hosted, see global.css). Japanese: the reader's system font. */
@@ -64,6 +65,7 @@
     --text: #F2EFE2;
     --text-muted: #A3B5B3;
     --border: #28403F;
+    --control-border: #5B7876;
     --accent: #8CCBC7;
     --accent-text: #0C1B1C;
     --accent-subtle: #1A3738;
