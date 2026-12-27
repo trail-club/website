@@ -64,6 +64,7 @@ npm run check:strict   # 埋まっていない項目があれば失敗する（�
 - 英数字のフォントは Instrument Sans（SIL Open Font License）。npm の `@fontsource-variable/instrument-sans` から入れ、サイト自身から配信する。日本語は見る人の端末のフォントで表示する。
 - 一覧は枠つきのカードではなく、細い罫線で区切った行にする（`.rows`、`Results.astro`）。ボタンは `.pill` の1種類だけ。
 - 動画（`VideoPlayer.astro`）は静止画を出しておき、再生を押したときに YouTube のプレーヤーを読み込む。資格審査動画を差し替えたら、`site.yaml` と `media.yaml` の静止画も差し替える。
+- フッターの上の端は山道で、ロゴのロボットが今いるページの標識に立つ（`FooterTrail.astro`）。Home では START の標識のそばに立つ。START と GOAL は飾りで、リンクではない。別の標識を押すと、そこまで歩いてからページを開く。標識は `src/lib/pages.ts` から作るので、ページを足せば自動で増える。幅 1060px 以下では標識の文字が並びきらないため、文字の一覧も出す。
 - Home の最初の3つは右へ行くほど大きくなる。ロゴの、ロボットが山道を歩く絵に合わせている。
 
 ## ロゴ
