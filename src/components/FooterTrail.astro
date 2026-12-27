@@ -1,7 +1,7 @@
 ---
 /**
  * The top edge of the footer is a mountain trail with a sign for each page, and the robot of the logo
- * stands at the sign of the page being read (at the start of the trail on Home). When another sign is
+ * stands at the sign of the page being read (at START on Home). When another sign is
  * clicked it walks there, and then the page opens. The signs are ordinary links: without JavaScript,
  * or when the reader prefers reduced motion, they open the page at once.
  */
@@ -20,7 +20,7 @@ const { lang, current } = Astro.props;
 const HEIGHT = 74;
 const y = (x: number) => 40 + 9 * (1 - Math.cos((Math.PI * x) / 100)) + 5 * (1 - Math.cos((6 * Math.PI * x) / 100));
 const line = Array.from({ length: 101 }, (_, x) => `${x},${(HEIGHT - y(x)).toFixed(2)}`).join(" ");
-const START = 10;
+const START = 12; // the robot on Home, beside the START sign
 const signs = PAGES.map((page, i) => ({
   ...page,
   x: Number((21 + (i * 70.2) / (PAGES.length - 1)).toFixed(1)),
@@ -42,6 +42,8 @@ const at = signs.find((s) => s.here)?.x ?? START;
         </li>
       ))}
     </ul>
+    <span class="post start" aria-hidden="true"><b>START</b></span>
+    <span class="post goal" aria-hidden="true"><b>GOAL</b></span>
     <div class="robot" data-at={at} style={`--x:${at}%;--y:${y(at).toFixed(1)}px`}>
     {/* public/brand/mark.svg, with the parts that move in groups of their own */}
     <svg viewBox="0 0 512 512" aria-hidden="true">
@@ -136,8 +138,8 @@ const at = signs.find((s) => s.here)?.x ?? START;
 </script>
 
 <style>
-  .trail { --size: 84px; overflow: hidden; padding-left: var(--rail-width); }
-  .stage { position: relative; max-width: calc(var(--content-width) + 2 * var(--gutter)); height: calc(var(--size) + 70px); }
+  .trail { --size: 84px; --sky: 70px; --post: 88px; --robot: var(--brand-teal); overflow: hidden; padding-left: var(--rail-width); }
+  .stage { position: relative; max-width: calc(var(--content-width) + 2 * var(--gutter)); height: calc(var(--size) + var(--sky)); }
 
   /* The ground is the footer's background; the parts beside the stage are level */
   .hill { position: absolute; inset: auto 0 0; width: 100%; height: 74px; }
@@ -156,11 +158,25 @@ const at = signs.find((s) => s.here)?.x ?? START;
   a[aria-current="page"]::before, a.target::before { border-color: var(--accent-2); background: var(--accent-2); }
   a:focus-visible { outline-offset: -2px; }
 
+  /* START and GOAL at the two ends: decoration in the colors of the robot. The boards are higher than its
+     backpack and stick (on narrow screens higher than its head), so it can stand right beside them. */
+  .post { position: absolute; height: var(--post); pointer-events: none; }
+  .post.start { left: 4px; bottom: calc(var(--start) - 2px); }
+  .post.goal { right: 4px; bottom: calc(var(--end) - 2px); }
+  .post::before { content: ""; position: absolute; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--robot); }
+  .start::before { left: 10px; }
+  .goal::before { right: 6px; }
+  .post b { position: relative; display: block; margin-top: 11px; padding: 0 8px; border-radius: 3px; background: var(--robot); color: var(--bg); font-size: 0.75rem; font-weight: 700; line-height: 20px; letter-spacing: 0.04em; }
+  .start b { padding-right: 15px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+  .post::after { content: ""; position: absolute; background: var(--accent-2); }
+  .start::after { left: 8px; top: -3px; width: 8px; height: 8px; border-radius: 50%; } /* like the end of the antenna */
+  .goal::after { right: 10px; top: 0; width: 16px; height: 10px; clip-path: polygon(100% 0, 0 50%, 100% 100%); } /* a pennant */
+
   .robot { position: absolute; left: var(--x); bottom: calc(var(--y) - var(--size) * 0.02); width: var(--size); height: var(--size); translate: -53% 0; pointer-events: none; }
   .robot.left { scale: -1 1; translate: -47% 0; }
-  .robot svg { --robot: var(--brand-teal); display: block; width: 100%; height: 100%; overflow: visible; fill: var(--robot); fill-rule: evenodd; }
+  .robot svg { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--robot); fill-rule: evenodd; }
   .robot .orange { fill: var(--accent-2); }
-  @media (prefers-color-scheme: dark) { .robot svg { --robot: #F6EAD2; } /* as in logo-dark.svg */ }
+  @media (prefers-color-scheme: dark) { .trail { --robot: #F6EAD2; } /* as in logo-dark.svg */ }
 
   @media (prefers-reduced-motion: no-preference) {
     .leg.front { transform-origin: 300px 396px; }
@@ -177,10 +193,11 @@ const at = signs.find((s) => s.here)?.x ?? START;
   /* Too narrow for seven labels side by side: only the sign the robot is at (or walking to) has one,
      at the foot of the hill, clear of the other dots. The footer lists the pages as text below (Base.astro). */
   @media (max-width: 1060px) {
+    .trail { --size: 60px; --sky: 96px; --post: 96px; }
+    .post.start { height: calc(var(--post) + 6px); } /* the ground rises from here to the robot */
     a { width: 11.7%; padding: 0; }
     a span { position: absolute; left: 50%; bottom: 2px; translate: -50% 0; clip-path: inset(50%); }
     .trail:not(.going) a[aria-current="page"] span, a.target span { clip-path: none; }
   }
   @media (max-width: 960px) { .trail { padding-left: 0; } }
-  @media (max-width: 760px) { .trail { --size: 60px; } }
 </style>
