@@ -138,7 +138,9 @@ const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dat
   .tagline { margin: 0 0 var(--space-4); font-size: var(--fs-xl); line-height: 1.4; max-width: 26em; }
   .facts { display: grid; margin: 0 0 var(--space-6); color: var(--text-muted); }
 
-  .climb { align-self: end; display: flex; align-items: flex-end; justify-content: flex-end; gap: var(--space-2); padding-left: var(--gutter); }
+  /* .climb lies over the text, so its empty part must let clicks through to the links there; only the tiles take them */
+  .climb { align-self: end; display: flex; align-items: flex-end; justify-content: flex-end; gap: var(--space-2); padding-left: var(--gutter); pointer-events: none; }
+  .climb > * { pointer-events: auto; }
   .tile { min-width: 0; color: var(--text-muted); font-size: var(--fs-sm); text-decoration: none; }
   .tile > span { white-space: nowrap; }
   .tile > img { width: 100%; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--space-2); transition: filter 200ms; }
