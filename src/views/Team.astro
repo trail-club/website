@@ -27,7 +27,7 @@ const affiliation = pick(lang, site, "affiliation");
 const name = (m: (typeof members)[number]) => displayName(lang, m);
 ---
 
-<Base lang={lang} title={t(lang, "team.title")}>
+<Base lang={lang} title={t(lang, "team.title")} description={t(lang, "team.desc")}>
   <div class="container page">
     <h1>{t(lang, "team.title")}</h1>
     {affiliation && <p class="lead">{affiliation}</p>}

@@ -118,6 +118,12 @@ HSR・AhaRobot のソフトウェアは公開しない方針なので、`softwar
 内容が揃ったら `show_placeholders: false` と `noindex: false` にして push する（提出前の切り替えはこの2つだけ）。`npm run check:content` は `true` のままだと未入力として知らせる。
 `robots.txt` でクロールを禁止しないこと。禁止すると検索エンジンが noindex を読めず、URL だけ検索結果に載ることがある。
 
+### 検索結果での見え方
+
+- ページの説明文（`description`）は、検索結果で題名の下に出ることがある。ページごとに違う文にする。Robot と Approach の各ページは Markdown の先頭の `description`、それ以外は `src/lib/i18n.ts` の `home.desc`、`team.desc` など。Home の題名は同じファイルの `home.title`。
+- `sitemap-index.xml` は build のときに自動で作られ、`public/robots.txt` から参照している。ページを足しても何もしなくてよい。
+- Home には、サイト名とチームの公式アカウントを検索エンジンに伝えるデータ（JSON-LD）が入る。中身は `site.yaml` から作る（`Base.astro`）。
+
 ### 初回だけ必要な設定
 
 1. GitHub: リポジトリの Settings → Pages → Source を **GitHub Actions** にする。

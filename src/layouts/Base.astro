@@ -22,7 +22,7 @@ interface Props {
 
 const { lang, title, description, image, notFound = false } = Astro.props;
 const site = await getSite();
-const fullTitle = title ? `${title} | ${site.team_name}` : `${site.team_name} — ${site.league}`;
+const fullTitle = title ? `${title} | ${site.team_name}` : `${site.team_name} | ${t(lang, "home.title")}`;
 const desc = description ?? pick(lang, site, "tagline") ?? `${site.team_name}: ${site.league}`;
 const path = stripLang(Astro.url.pathname);
 const rest = notFound ? "/" : path;
@@ -32,6 +32,7 @@ const ogImage = new URL(image ?? site.og_image ?? site.team_photo ?? site.robot_
 const favicon = site.favicon ?? "/brand/favicon.svg";
 // Brand assets still missing (listed in the footer while placeholders are on)
 const missingBrand = missingFields("brand", site).map((f) => f.ja ?? f.key);
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 const links = [
   ["GitHub", site.github],
@@ -41,6 +42,24 @@ const social = [
   { name: "X", href: site.x },
   { name: "Instagram", href: site.instagram },
 ] as const;
+// Home only: tells search engines the name of the site and which accounts belong to the team
+const home = new URL("/", Astro.site).href;
+const structuredData = rest === "/" && !notFound && {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${home}#website`, name: site.team_name, alternateName: new URL(home).hostname, url: home, inLanguage: ["en", "ja"], publisher: { "@id": `${home}#team` } },
+    {
+      "@type": "Organization",
+      "@id": `${home}#team`,
+      name: site.team_name,
+      url: home,
+      description: desc,
+      logo: site.apple_touch_icon && new URL(site.apple_touch_icon, Astro.site).href,
+      sameAs: [site.github, site.youtube, site.x, site.instagram].filter(Boolean),
+      memberOf: site.affiliation && { "@type": "Organization", name: pick(lang, site, "affiliation"), url: site.affiliation_url },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -54,9 +73,11 @@ const social = [
     {
       !notFound && (
         <>
-          <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+          <link rel="canonical" href={canonical} />
           <link rel="alternate" hreflang="en" href={new URL(localePath("en", rest), Astro.site)} />
           <link rel="alternate" hreflang="ja" href={new URL(localePath("ja", rest), Astro.site)} />
+          <link rel="alternate" hreflang="x-default" href={new URL(localePath("en", rest), Astro.site)} />
+          <meta property="og:url" content={canonical} />
         </>
       )
     }
@@ -66,8 +87,11 @@ const social = [
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.team_name} />
+    <meta property="og:locale" content={lang === "ja" ? "ja_JP" : "en_US"} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />}
   </head>
   <body data-placeholders={showPlaceholders ? "" : undefined}>
     <a class="skip" href="#main">Skip to content</a>

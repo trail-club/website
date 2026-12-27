@@ -18,7 +18,7 @@ const tagline = pick(lang, site, "tagline");
 const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dateStyle: "medium", timeZone: "Asia/Tokyo" });
 ---
 
-<Base lang={lang}>
+<Base lang={lang} description={t(lang, "home.desc")}>
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-text">

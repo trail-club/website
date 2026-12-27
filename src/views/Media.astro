@@ -14,7 +14,7 @@ const videos = all.filter((m) => m.data.kind === "video");
 const photos = all.filter((m) => m.data.kind === "photo");
 ---
 
-<Base lang={lang} title={t(lang, "media.title")}>
+<Base lang={lang} title={t(lang, "media.title")} description={t(lang, "media.desc")}>
   <div class="container page">
     <h1>{t(lang, "media.title")}</h1>
     {
