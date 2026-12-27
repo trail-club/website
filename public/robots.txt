@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trail-club.jp/sitemap-index.xml

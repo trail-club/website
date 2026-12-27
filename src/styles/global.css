@@ -19,7 +19,7 @@ body {
 /* Japanese needs more line spacing than Latin text */
 :lang(ja) body { line-height: 1.8; }
 /* Break short Japanese texts between phrases, not inside words (where the browser supports it) */
-:lang(ja) :is(h1, h2, h3, .tagline, .lead, .row-title, .row-text) { word-break: auto-phrase; }
+:lang(ja) :is(h1, h2, h3, .tagline, .moved, .lead, .row-title, .row-text) { word-break: auto-phrase; }
 ::selection { background: var(--accent); color: var(--accent-text); }
 img, video, iframe { max-width: 100%; }
 img { height: auto; display: block; }

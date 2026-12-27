@@ -18,7 +18,7 @@ const tagline = pick(lang, site, "tagline");
 const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dateStyle: "medium", timeZone: "Asia/Tokyo" });
 ---
 
-<Base lang={lang}>
+<Base lang={lang} description={t(lang, "home.desc")}>
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-text">
@@ -68,6 +68,8 @@ const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dat
   </section>
 
   <div class="container home">
+    {site.previous_site && <p class="moved">{t(lang, "home.moved")} <a href={site.previous_site}>{site.previous_site.replace(/^https?:\/\/|\/$/g, "")}</a></p>}
+
     {
       approach.length > 0 && (
         <section>
@@ -112,14 +114,6 @@ const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dat
         </section>
       )
     }
-    {
-      news.length === 0 && showPlaceholders && (
-        <section>
-          <h2>{t(lang, "home.news")}</h2>
-          <Placeholder req="news" edit={`src/content/news/${lang}/YYYY-MM-DD-slug.md（_template.md をコピー）`} />
-        </section>
-      )
-    }
   </div>
 </Base>
 
@@ -158,6 +152,7 @@ const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dat
   .home { padding-top: var(--space-12); padding-bottom: var(--space-24); }
   .home section + section { margin-top: var(--space-16); }
   .home h2 { margin-top: 0; }
+  .moved { margin: 0 0 var(--space-12); color: var(--text-muted); max-width: 46em; }
   .more { margin-top: var(--space-4); }
 
   .news { list-style: none; margin: 0; padding: 0; }

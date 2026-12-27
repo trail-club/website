@@ -12,8 +12,8 @@
   affiliation: Matsuo-Iwasawa Laboratory, The University of Tokyo
   affiliation_ja: 東京大学 松尾・岩澤研究室
   affiliation_url: https://weblab.t.u-tokyo.ac.jp/
-  tagline: TRAIL Club develops robots that help people with everyday tasks at home.
-  tagline_ja: TRAIL Club は、家庭での暮らしを支援するロボットを開発しています。
+  tagline: TRAIL Club is a RoboCup@Home team at the University of Tokyo, developing service robots that help people with everyday tasks at home.
+  tagline_ja: TRAIL Club は、東京大学 松尾・岩澤研究室のロボカップ（RoboCup@Home）チームです。家庭での暮らしを支える生活支援ロボットを開発しています。
   # Write "[at]" instead of the at sign: this repository is public and is searched for addresses too.
   contact_email: "robocup [at] weblab.t.u-tokyo.ac.jp"
   github: https://github.com/trail-club
@@ -32,7 +32,7 @@
   # Frames of the qualification video. Replace them when the video changes.
   qualification_video_poster: /images/qualification-pick-and-place.jpg   # shown before the video plays
   qualification_video_still: /images/qualification-egpsr.jpg             # Home: the image that links to Approach
-  # Until 2026 the team (then "TRAIL") used the lab-wide TRAIL site. Shown on Team and Achievements.
+  # Until 2026 the team (then "TRAIL") used the lab-wide TRAIL site. That site stays online for the lab. Shown on Home (home.moved in i18n.ts), Team and Achievements.
   previous_site: https://trail.t.u-tokyo.ac.jp/
   previous_applications:
     - { year: 2026, title: "RoboCup@Home 2026 OPL Application", url: "https://trail.t.u-tokyo.ac.jp/project/robocup2026/" }

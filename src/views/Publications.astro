@@ -10,7 +10,7 @@ const pubs = await getPublications();
 const years = [...new Set(pubs.map((p) => p.data.year))];
 ---
 
-<Base lang={lang} title={t(lang, "pubs.title")}>
+<Base lang={lang} title={t(lang, "pubs.title")} description={t(lang, "pubs.desc")}>
   <div class="container page">
     <h1>{t(lang, "pubs.title")}</h1>
     <p class="lead">{t(lang, "pubs.intro")}</p>

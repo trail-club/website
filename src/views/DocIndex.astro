@@ -15,7 +15,7 @@ const statusClass = { active: "ok", maintenance: "warn", archived: "muted" } as 
 const title = t(lang, section === "research" ? "research.title" : "sw.title");
 ---
 
-<Docs lang={lang} section={section} title={intro?.entry.data.title ?? title} active="">
+<Docs lang={lang} section={section} title={intro?.entry.data.title ?? title} description={intro?.entry.data.description} active="">
   {intro ? <DocBody lang={lang} entry={intro.entry} fallback={intro.fallback} /> : <h1>{title}</h1>}
   {section === "software" && !intro && <p class="lead">{t(lang, "sw.intro")}</p>}
 

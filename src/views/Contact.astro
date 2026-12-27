@@ -23,7 +23,7 @@ const social = [
 const handle = (href: string) => `@${new URL(href).pathname.split("/")[1]}`;
 ---
 
-<Base lang={lang} title={t(lang, "contact.title")}>
+<Base lang={lang} title={t(lang, "contact.title")} description={t(lang, "contact.desc")}>
   <div class="container page">
     <h1>{t(lang, "contact.title")}</h1>
     {contacts.length === 0 && <Placeholder req="contact" variant="inline" />}

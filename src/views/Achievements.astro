@@ -11,7 +11,7 @@ const items = await getAchievements();
 const site = await getSite();
 ---
 
-<Base lang={lang} title={t(lang, "ach.title")}>
+<Base lang={lang} title={t(lang, "ach.title")} description={t(lang, "ach.desc")}>
   <div class="container page">
     <h1>{t(lang, "ach.title")}</h1>
     {
