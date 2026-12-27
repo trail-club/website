@@ -21,6 +21,8 @@ const ui = {
     "ach.desc": "Results of TRAIL Club at RoboCup, RoboCup Japan Open and World Robot Summit since 2020. Until 2026 the team competed as TRAIL.",
     "media.desc": "Videos and photos of the robot of TRAIL Club, including the RoboCup@Home qualification video.",
     "contact.desc": "How to contact TRAIL Club, the RoboCup@Home team of the Matsuo-Iwasawa Laboratory, The University of Tokyo: email, GitHub, X and Instagram.",
+    // Home: followed by a link to previous_site in site.yaml
+    "home.moved": "The website of the student club TRAIL (now TRAIL Club) moved here in December 2026. The website of TRAIL, a group of the Matsuo-Iwasawa Laboratory, is still at",
     "home.video": "Qualification video",
     "home.qualificationRobot": "2027 qualification robot",
     "home.watchVideo": "Watch on YouTube",
@@ -98,6 +100,7 @@ const ui = {
     "ach.desc": "TRAIL Club の RoboCup、RoboCup Japan Open、World Robot Summit での2020年からの大会成績です。2026年まではチーム名 TRAIL として出場していました。",
     "media.desc": "RoboCup@Home の資格審査動画など、TRAIL Club のロボットの動画と写真です。",
     "contact.desc": "東京大学 松尾・岩澤研究室の RoboCup@Home チーム TRAIL Club の連絡先です。メール、GitHub、X、Instagram を載せています。",
+    "home.moved": "サークル TRAIL（現 TRAIL Club）の Web サイトは、2026年12月からこちらに移動しました。松尾・岩澤研究室のグループ TRAIL のサイトは、引き続き次の URL にあります:",
     "home.video": "資格審査動画",
     "home.qualificationRobot": "2027年資格審査の登録ロボット",
     "home.watchVideo": "YouTube で見る",
