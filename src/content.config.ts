@@ -38,6 +38,9 @@ const site = defineCollection({
     og_image: optText,
     // YouTube video id of the qualification video (the part after v=)
     qualification_video: optText,
+    // Frames of that video (paths under public/): shown before it plays, and in the opening of Home
+    qualification_video_poster: optText,
+    qualification_video_still: optText,
     // Website the team used until 2026 (lab-wide TRAIL site) and its yearly qualification pages
     previous_site: optUrl,
     previous_applications: z
@@ -117,6 +120,8 @@ const media = defineCollection({
     kind: z.enum(["photo", "video"]),
     // photo: path under public/; video: YouTube video id
     src: z.string(),
+    // video only: still image under public/ shown before the video plays
+    poster: optText,
     caption: z.string(),
     caption_ja: optText,
     year: optInt,

@@ -1,0 +1,41 @@
+---
+/** Competition results as a table (Home: the latest few; Achievements: all). */
+import type { CollectionEntry } from "astro:content";
+import { pick, t, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang; items: CollectionEntry<"achievements">[] }
+const { lang, items } = Astro.props;
+---
+
+<table class="results">
+  <thead>
+    <tr><th scope="col">{t(lang, "ach.year")}</th><th scope="col">{t(lang, "ach.event")}</th><th scope="col">{t(lang, "ach.result")}</th></tr>
+  </thead>
+  <tbody>
+    {items.map((a, i) => (
+      <tr class:list={{ same: a.data.year === items[i - 1]?.data.year }}>
+        <td class="year">{a.data.year}</td>
+        <td>
+          <span class="event">{a.data.url ? <a href={a.data.url}>{pick(lang, a.data, "event")}</a> : pick(lang, a.data, "event")}</span>
+          <span class="muted">{a.data.league}</span>
+        </td>
+        <td>{pick(lang, a.data, "result")}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .results { table-layout: fixed; }
+  th:first-child { width: 5.5rem; }
+  th:last-child { width: 38%; }
+  .year { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  /* the year is repeated for screen readers, but shown once per group */
+  .same .year { color: transparent; }
+  .event { font-weight: 600; margin-right: var(--space-2); }
+  @media (max-width: 760px) {
+    th:first-child { width: 3.75rem; }
+    th, td { padding-right: var(--space-3); }
+    .event { display: block; margin: 0; }
+  }
+</style>

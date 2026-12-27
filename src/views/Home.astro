@@ -1,77 +1,101 @@
 ---
 import Base from "../layouts/Base.astro";
-import Figure from "../components/Figure.astro";
 import Placeholder from "../components/Placeholder.astro";
-import { getNews, getSite, showPlaceholders, youtubeEmbed } from "../lib/content";
+import Results from "../components/Results.astro";
+import VideoPlayer from "../components/VideoPlayer.astro";
+import { getAchievements, getNews, getPublications, getSite, listDocs, showPlaceholders, youtubeWatch } from "../lib/content";
 import { localePath, pick, t, type Lang } from "../lib/i18n";
-import { PAGES } from "../lib/pages";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const site = await getSite();
 const news = (await getNews(lang)).slice(0, 5);
+const results = (await getAchievements()).slice(0, 5);
+const approach = (await listDocs(lang, "research")).filter((d) => d.slug !== "index");
+const tdp = (await getPublications()).find((p) => p.data.type === "tdp" && p.data.pdf);
 const affiliation = pick(lang, site, "affiliation");
 const tagline = pick(lang, site, "tagline");
-// While placeholders are on, show the missing team photo as a box instead of falling back.
-const heroImage = site.team_photo ?? (showPlaceholders ? undefined : site.robot_photo);
-const heroCaption = site.team_photo ? pick(lang, site, "team_photo_caption") : undefined;
-
-const cards = PAGES.filter((p) => "card" in p);
 const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dateStyle: "medium", timeZone: "Asia/Tokyo" });
 ---
 
 <Base lang={lang}>
   <section class="hero">
-    <div class="container hero-inner">
+    <div class="hero-inner">
       <div class="hero-text">
-        <p class="eyebrow">{site.league}</p>
         <h1>{site.team_name}</h1>
-        {affiliation && (site.affiliation_url ? <p class="aff"><a href={site.affiliation_url}>{affiliation}</a></p> : <p class="aff">{affiliation}</p>)}
-        {!affiliation && <Placeholder req="affiliation" variant="inline" />}
-        {tagline && <p class="lead">{tagline}</p>}
+        {tagline && <p class="tagline">{tagline}</p>}
         {!tagline && <Placeholder req="tagline" variant="inline" />}
-        <p class="robot">{t(lang, "home.qualificationRobot")}: <a href={localePath(lang, "/robot")}>{site.robot_name}</a></p>
+        <p class="facts">
+          {affiliation && (site.affiliation_url ? <a href={site.affiliation_url}>{affiliation}</a> : <span>{affiliation}</span>)}
+          <span>{site.league}</span>
+          <span>{t(lang, "home.qualificationRobot")}: <a href={localePath(lang, "/robot")}>{site.robot_name}</a></span>
+        </p>
+        {!affiliation && <Placeholder req="affiliation" variant="inline" />}
+        {(tdp || site.qualification_video) && (
+          <p class="pills">
+            {tdp && <a class="pill solid" href={tdp.data.pdf}>{t(lang, "home.tdp")} <span aria-hidden="true">↓</span></a>}
+            {site.qualification_video && <a class="pill" href={youtubeWatch(site.qualification_video)}>{t(lang, "home.watchVideo")} <span aria-hidden="true">↗</span></a>}
+          </p>
+        )}
       </div>
-      {
-        heroImage ? (
-          <Figure crop src={heroImage} alt={site.team_photo ? t(lang, "home.teamPhoto") : site.robot_name} caption={heroCaption} year={site.team_photo_year} />
-        ) : (
-          <Placeholder req="teamPhoto" variant="media" />
-        )
-      }
+
+      {/* Robot, approach and video step up to the right, like the trail the robot hikes in the logo */}
+      <div class="climb">
+        {site.robot_photo && (
+          <a class="tile robot" href={localePath(lang, "/robot")}>
+            <img src={site.robot_photo} alt="" width="410" height="840" />
+            <span>{site.robot_name}</span>
+          </a>
+        )}
+        {site.qualification_video_still && approach.length > 0 && (
+          <a class="tile plan" href={localePath(lang, "/research")}>
+            <img src={site.qualification_video_still} alt="" width="1280" height="720" />
+            <span>{t(lang, "research.title")}</span>
+          </a>
+        )}
+        {(site.qualification_video || showPlaceholders) && (
+          <section class="tile film" id="qualification-video">
+            {site.qualification_video ? (
+              <VideoPlayer first lang={lang} id={site.qualification_video} title={t(lang, "home.video")} poster={site.qualification_video_poster} />
+            ) : (
+              <Placeholder req="video" variant="media" />
+            )}
+            <h2>{t(lang, "home.video")}</h2>
+          </section>
+        )}
+      </div>
     </div>
   </section>
 
-  <div class="container page">
+  <div class="container home">
     {
-      (site.qualification_video || showPlaceholders) && (
-        <section id="qualification-video">
-          <h2 class="first">{t(lang, "home.video")}</h2>
-          {site.qualification_video ? (
-            <>
-              <div class="video">
-                <iframe src={youtubeEmbed(site.qualification_video)} title={t(lang, "home.video")} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
-              </div>
-              <p><a href={`https://www.youtube.com/watch?v=${encodeURIComponent(site.qualification_video)}`}>{t(lang, "home.watchVideo")}</a></p>
-            </>
-          ) : (
-            <Placeholder req="video" variant="media" />
-          )}
+      approach.length > 0 && (
+        <section>
+          <h2>{t(lang, "research.title")}</h2>
+          <ul class="rows">
+            {approach.map((d) => (
+              <li>
+                <a href={localePath(lang, `/research/${d.slug}`)}>
+                  <span class="row-title">{d.entry.data.title}</span>
+                  {d.entry.data.description && <span class="row-text">{d.entry.data.description}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="pills more"><a class="pill" href={localePath(lang, "/research")}>{t(lang, "home.moreResearch")} <span aria-hidden="true">→</span></a></p>
         </section>
       )
     }
 
-    <section>
-      <h2 class={site.qualification_video || showPlaceholders ? undefined : "first"}>{t(lang, "home.explore")}</h2>
-      <div class="grid">
-        {cards.map((c) => (
-          <a class="card" href={localePath(lang, c.path)}>
-            <h3>{t(lang, c.key)}</h3>
-            <p>{t(lang, c.card)}</p>
-          </a>
-        ))}
-      </div>
-    </section>
+    {
+      results.length > 0 && (
+        <section>
+          <h2>{t(lang, "ach.title")}</h2>
+          <Results lang={lang} items={results} />
+          <p class="pills more"><a class="pill" href={localePath(lang, "/achievements")}>{t(lang, "home.moreResults")} <span aria-hidden="true">→</span></a></p>
+        </section>
+      )
+    }
 
     {
       news.length > 0 && (
@@ -100,20 +124,62 @@ const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dat
 </Base>
 
 <style>
-  .hero { background: var(--bg-subtle); border-bottom: 1px solid var(--border); }
-  .hero-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: center; padding-top: var(--space-12); padding-bottom: var(--space-12); }
-  .eyebrow { margin: 0 0 var(--space-2); font-size: var(--fs-sm); font-weight: 600; color: var(--accent); }
-  .hero h1 { font-size: var(--fs-3xl); letter-spacing: 0.02em; margin-bottom: var(--space-2); }
-  .aff { margin: 0 0 var(--space-4); font-weight: 600; }
-  .robot { margin: var(--space-4) 0 0; font-size: var(--fs-sm); color: var(--text-muted); }
-  h2.first { margin-top: 0; }
-  section + section { margin-top: var(--space-12); }
-  section + section h2 { margin-top: 0; }
+  #qualification-video { scroll-margin-top: 76px; }
+  .hero { container-type: inline-size; max-width: 2400px; }
+  .hero-inner { display: grid; padding-top: var(--gutter); }
+  .hero-text, .climb { grid-area: 1 / 1; }
+
+  /* Tile widths are in proportion to height x aspect ratio, so the heights come out as 1 : 0.5 : 0.28
+     and no image needs a fixed size. They do not grow, so a missing tile leaves a gap instead of
+     letting the others cover the text. The text sits above the two smaller tiles: its bottom padding is
+     the height of the middle one (17cqw) plus the label. */
+  .hero-text { align-self: start; max-width: 38cqw; padding: 0 0 calc(17cqw + 4.5rem) var(--gutter); }
+  .hero h1 { font-size: var(--fs-3xl); line-height: 1; letter-spacing: -0.04em; margin: 0 0 var(--space-4) -0.04em; }
+  .tagline { margin: 0 0 var(--space-4); font-size: var(--fs-xl); line-height: 1.4; max-width: 26em; }
+  .facts { display: grid; margin: 0 0 var(--space-6); color: var(--text-muted); }
+
+  .climb { align-self: end; display: flex; align-items: flex-end; justify-content: flex-end; gap: var(--space-2); padding-left: var(--gutter); }
+  .tile { min-width: 0; color: var(--text-muted); font-size: var(--fs-sm); text-decoration: none; }
+  .tile > span { white-space: nowrap; }
+  .tile > img { width: 100%; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--space-2); transition: filter 200ms; }
+  a.tile:hover img { filter: brightness(1.06); }
+  a.tile:hover { color: var(--text); }
+  .robot { flex: 0 1 7.3%; min-width: 88px; /* room for its label */ }
+  .robot img { aspect-ratio: 3 / 4; object-position: 50% 14%; }
+  .plan { flex: 0 1 30.9%; }
+  .plan img { aspect-ratio: 16 / 9; }
+  .film { flex: 0 1 61.8%; }
+  .film :global(.video) { margin-bottom: var(--space-2); border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  @container (min-width: 2400px) { .film :global(.video) { border-radius: var(--radius); } }
+  .film h2 { margin: 0; font-size: inherit; font-weight: inherit; letter-spacing: 0; line-height: inherit; }
+
+  .home { padding-top: var(--space-12); padding-bottom: var(--space-24); }
+  .home section + section { margin-top: var(--space-16); }
+  .home h2 { margin-top: 0; }
+  .more { margin-top: var(--space-4); }
+
   .news { list-style: none; margin: 0; padding: 0; }
-  .news li { display: flex; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
-  .news time { color: var(--text-muted); font-size: var(--fs-sm); white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 0.15em; }
+  .news li { display: flex; gap: var(--space-6); padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+  .news time { color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tile { animation: climb 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    .plan { animation-delay: 80ms; }
+    .film { animation-delay: 160ms; }
+    .film:target { animation: none; } /* a link to the video scrolls to where it is, not to where it slides in from */
+    @keyframes climb { from { opacity: 0; transform: translate(-12px, 20px); } }
+  }
+
   @media (max-width: 760px) {
-    .hero-inner { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-8); padding-bottom: var(--space-8); }
+    .hero-inner { display: block; }
+    .hero-text { max-width: none; padding-right: var(--gutter); padding-bottom: var(--space-8); }
+    /* video first, then the other two side by side at the same height */
+    .climb { flex-wrap: wrap; justify-content: flex-start; padding: 0; row-gap: var(--space-4); }
+    .film { order: -1; flex: 0 0 100%; }
+    .film :global(.video) { border-radius: 0; }
+    .film h2 { padding-left: var(--gutter); }
+    .robot { flex: 0.75 1 0; max-width: 40%; margin-left: var(--gutter); }
+    .plan { flex: 1.778 1 0; margin-right: var(--gutter); }
     .news li { flex-direction: column; gap: 0; }
   }
 </style>

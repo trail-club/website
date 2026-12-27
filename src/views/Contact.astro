@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Email from "../components/Email.astro";
 import Placeholder from "../components/Placeholder.astro";
 import { displayName, getMembers, getSite, membersWithRole } from "../lib/content";
 import { pick, t, type Lang } from "../lib/i18n";
@@ -28,7 +29,7 @@ const links = [
         <div><dt>{t(lang, "team.contact")}</dt><dd>{contacts.map((m) => displayName(lang, m)).join(", ")}</dd></div>
       )}
       {site.contact_email && (
-        <div><dt>{t(lang, "contact.email")}</dt><dd><a href={`mailto:${site.contact_email}`}>{site.contact_email}</a></dd></div>
+        <div><dt>{t(lang, "contact.email")}</dt><dd><Email address={site.contact_email} /></dd></div>
       )}
       {affiliation && (
         <div><dt>{t(lang, "contact.affiliation")}</dt><dd>{site.affiliation_url ? <a href={site.affiliation_url}>{affiliation}</a> : affiliation}</dd></div>
@@ -41,9 +42,9 @@ const links = [
 </Base>
 
 <style>
-  .info { display: grid; gap: var(--space-4); max-width: var(--prose-width); }
-  .info > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--space-4); border-bottom: 1px solid var(--border); padding-bottom: var(--space-3); }
-  dt { color: var(--text-muted); font-weight: 600; font-size: var(--fs-sm); }
+  .info { margin: 0; max-width: 760px; border-top: 1px solid var(--border); }
+  .info > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-4); border-bottom: 1px solid var(--border); padding: var(--space-3) 0; }
+  dt { color: var(--text-muted); }
   dd { margin: 0; }
   @media (max-width: 520px) { .info > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 </style>

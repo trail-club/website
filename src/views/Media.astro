@@ -3,7 +3,8 @@ import Base from "../layouts/Base.astro";
 import { getCollection } from "astro:content";
 import Figure from "../components/Figure.astro";
 import Placeholder from "../components/Placeholder.astro";
-import { showPlaceholders, youtubeEmbed } from "../lib/content";
+import VideoPlayer from "../components/VideoPlayer.astro";
+import { showPlaceholders } from "../lib/content";
 import { pick, t, type Lang } from "../lib/i18n";
 
 interface Props { lang: Lang }
@@ -33,9 +34,7 @@ const photos = all.filter((m) => m.data.kind === "photo");
           <div class="media-grid">
             {videos.map((v) => (
               <figure>
-                <div class="video">
-                  <iframe src={youtubeEmbed(v.data.src)} title={pick(lang, v.data, "caption")} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
-                </div>
+                <VideoPlayer lang={lang} id={v.data.src} title={pick(lang, v.data, "caption") ?? ""} poster={v.data.poster} />
                 <figcaption class="muted">{pick(lang, v.data, "caption")}{v.data.year && ` (${v.data.year})`}</figcaption>
               </figure>
             ))}
@@ -61,7 +60,7 @@ const photos = all.filter((m) => m.data.kind === "photo");
 <style>
   /* show the whole photo in the 16:9 tile (the HSR photo is portrait) */
   .media-grid :global(.fig.crop img) { object-fit: contain; background: var(--bg-subtle); }
-  .media-grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .media-grid { display: grid; gap: var(--space-8) var(--gutter); grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
   /* video tiles; photo tiles use <Figure> */
   figure { margin: 0; }
   figcaption { font-size: var(--fs-sm); margin-top: var(--space-2); }

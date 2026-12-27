@@ -18,7 +18,7 @@ const key = [
 ] as const satisfies readonly { role: string; label: UiKey }[];
 const current = members.filter((m) => !m.data.roles.includes("alumni"));
 const alumni = withRole("alumni");
-// Current members and alumni use the same cards.
+// Current members and alumni use the same list.
 const groups: { label: UiKey; list: typeof members }[] = [
   { label: "team.members", list: current },
   { label: "team.alumni", list: alumni },
@@ -33,57 +33,52 @@ const name = (m: (typeof members)[number]) => displayName(lang, m);
     {affiliation && <p class="lead">{affiliation}</p>}
     {!affiliation && <Placeholder req="affiliation" variant="inline" />}
 
-    <div class="team-photo">
+    <div class="intro">
+      <div class="team-photo">
+        {
+          site.team_photo ? (
+            <Figure src={site.team_photo} alt={t(lang, "home.teamPhoto")} caption={pick(lang, site, "team_photo_caption")} year={site.team_photo_year} />
+          ) : (
+            <Placeholder req="teamPhoto" variant="media" />
+          )
+        }
+      </div>
       {
-        site.team_photo ? (
-          <Figure src={site.team_photo} alt={t(lang, "home.teamPhoto")} caption={pick(lang, site, "team_photo_caption")} year={site.team_photo_year} />
-        ) : (
-          <Placeholder req="teamPhoto" variant="media" />
+        (showPlaceholders || key.some((k) => withRole(k.role).length > 0)) && (
+          <dl class="roles">
+            {key.map((k) =>
+              withRole(k.role).length > 0 ? (
+                <div>
+                  <dt>{t(lang, k.label)}</dt>
+                  {withRole(k.role).map((m) => (
+                    <dd>
+                      {m.data.url ? <a href={m.data.url}>{name(m)}</a> : name(m)}
+                      {m.data.affiliation && <span class="muted"> — {m.data.affiliation}</span>}
+                    </dd>
+                  ))}
+                </div>
+              ) : showPlaceholders ? (
+                <Placeholder req={k.role} />
+              ) : null,
+            )}
+          </dl>
         )
       }
     </div>
-
-    {
-      (showPlaceholders || key.some((k) => withRole(k.role).length > 0)) && (
-        <dl class="roles">
-          {key.map((k) =>
-            withRole(k.role).length > 0 ? (
-              <div>
-                <dt>{t(lang, k.label)}</dt>
-                {withRole(k.role).map((m) => (
-                  <dd>
-                    {m.data.url ? <a href={m.data.url}>{name(m)}</a> : name(m)}
-                    {m.data.affiliation && <span class="muted"> — {m.data.affiliation}</span>}
-                  </dd>
-                ))}
-              </div>
-            ) : showPlaceholders ? (
-              <Placeholder req={k.role} />
-            ) : null,
-          )}
-        </dl>
-      )
-    }
 
     {
       groups.map((g) =>
         g.list.length > 0 ? (
           <section>
             <h2>{t(lang, g.label)}</h2>
-            <ul class="members">
+            <ul class:list={["members", { photos: g.list.some((m) => m.data.photo) }]}>
               {g.list.map((m) => (
-                <li class="member">
-                  {m.data.photo ? (
-                    <img src={m.data.photo} alt="" width="96" height="96" loading="lazy" />
-                  ) : (
-                    <span class="initials" aria-hidden="true">{m.data.name.split(/\s+/).map((s) => s[0]).join("").slice(0, 2)}</span>
-                  )}
-                  <div>
-                    <div class="name">{m.data.url ? <a href={m.data.url}>{name(m)}</a> : name(m)}</div>
-                    {pick(lang, m.data, "position") && <div class="muted small">{pick(lang, m.data, "position")}</div>}
-                    {m.data.squad && <div class="small">{t(lang, `squad.${m.data.squad}` as UiKey)}</div>}
-                    {m.data.github && <a class="small" href={`https://github.com/${m.data.github}`}>@{m.data.github}</a>}
-                  </div>
+                <li>
+                  {m.data.photo && <img src={m.data.photo} alt="" width="40" height="40" loading="lazy" />}
+                  <span class="name">{m.data.url ? <a href={m.data.url}>{name(m)}</a> : name(m)}</span>
+                  <span class="position muted">{pick(lang, m.data, "position")}</span>
+                  <span class="squad muted">{m.data.squad && t(lang, `squad.${m.data.squad}` as UiKey)}</span>
+                  <span class="github">{m.data.github && <a href={`https://github.com/${m.data.github}`}>@{m.data.github}</a>}</span>
                 </li>
               ))}
             </ul>
@@ -97,20 +92,33 @@ const name = (m: (typeof members)[number]) => displayName(lang, m);
       )
     }
 
-    {site.previous_site && <p class="previous muted">{t(lang, "team.previous")} <a href={site.previous_site}>{site.previous_site.replace(/^https?:\/\/|\/$/g, "")}</a></p>}
+    {site.previous_site && <p class="previous lead">{t(lang, "team.previous")} <a href={site.previous_site}>{site.previous_site.replace(/^https?:\/\/|\/$/g, "")}</a></p>}
   </div>
 </Base>
 
 <style>
-  .team-photo { margin: var(--space-8) auto; max-width: var(--prose-width); }
-  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-4); margin: var(--space-8) 0 0; }
-  .roles > div { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); }
-  .roles dt { font-size: var(--fs-sm); color: var(--text-muted); font-weight: 600; }
-  .roles dd { margin: var(--space-1) 0 0; font-weight: 600; }
-  .members { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
-  .member { display: flex; gap: var(--space-4); align-items: center; border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); }
-  .member img, .initials { width: 56px; height: 56px; border-radius: 50%; flex: none; object-fit: cover; }
-  .initials { display: grid; place-items: center; background: var(--accent-subtle); color: var(--accent); font-weight: 700; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--space-8); align-items: end; margin-top: var(--space-8); }
+  .roles { margin: 0; }
+  .roles > div { border-top: 1px solid var(--border); padding: var(--space-3) 0; }
+  .roles > div:last-child { padding-bottom: 0; }
+  .roles dt { color: var(--text-muted); }
+  .roles dd { margin: 0; font-weight: 600; }
+
+  .members { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+  .members li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr) minmax(0, 4fr) minmax(0, 4fr); gap: 0 var(--gutter); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+  /* photos are optional: once someone in the list has one, everyone gets the same indent */
+  .members.photos li { position: relative; padding-left: 56px; min-height: 64px; align-items: center; }
+  .members img { position: absolute; left: 0; top: 12px; width: 40px; height: 40px; border-radius: var(--radius); object-fit: cover; }
   .name { font-weight: 600; }
-  .previous { margin-top: var(--space-8); }
+  .github a { color: var(--text-muted); }
+  .github a:hover { color: var(--accent); }
+  .previous { margin-top: var(--space-12); }
+  @media (max-width: 1100px) {
+    .intro { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .members li { grid-template-columns: minmax(0, 1fr) max-content; }
+    .squad, .github { text-align: right; }
+    .name { order: 1; } .squad { order: 2; } .position { order: 3; } .github { order: 4; }
+  }
 </style>

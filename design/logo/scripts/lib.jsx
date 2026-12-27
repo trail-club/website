@@ -44,7 +44,8 @@ PB.prototype.A = function (cx, cy, r, a0, a1) {
       if (!last || Math.abs(last.a[0] - x) > 0.01 || Math.abs(last.a[1] - y) > 0.01) { this.M(x, y); last = this.p[this.p.length - 1]; }
       last.r = [x + tx, y + ty];
     } else {
-      this.p.push({ a: [x, y], l: [x - tx, y - ty], r: [x, y] });
+      // Points inside the arc need a handle on both sides; only the last one ends without.
+      this.p.push({ a: [x, y], l: [x - tx, y - ty], r: i < n ? [x + tx, y + ty] : [x, y] });
     }
   }
   return this;
