@@ -19,16 +19,23 @@ const Content = page ? (await render(page.entry)).Content : undefined;
     {page?.entry.data.draft && <p class="notice">{t(lang, "doc.draft")}</p>}
     <h1>{page?.entry.data.title ?? site.robot_name}</h1>
     {page?.entry.data.description && <p class="lead">{page.entry.data.description}</p>}
-    <div class="robot-photo">
-      {site.robot_photo ? <Figure src={site.robot_photo} alt={site.robot_name} /> : <Placeholder req="robotPhoto" variant="media" />}
+    <div class="robot">
+      <div class="robot-photo">
+        {site.robot_photo ? <Figure src={site.robot_photo} alt={site.robot_name} caption={site.robot_name} /> : <Placeholder req="robotPhoto" variant="media" />}
+      </div>
+      {Content && <div class="prose"><Content /></div>}
     </div>
-    {Content && <div class="prose"><Content /></div>}
   </div>
 </Base>
 
 <style>
-  .robot-photo { margin: var(--space-6) 0 var(--space-8); max-width: 860px; }
-  .robot-photo :global(img) { border: 1px solid var(--border); }
-  /* The HSR photo is portrait: limit its height instead of stretching it to the full width. */
-  .robot-photo :global(.fig img) { width: auto; max-width: 100%; max-height: 480px; }
+  /* The photo stays at the top, next to the section on the HSR; it must not follow the
+     reader down to the section on AhaRobot. */
+  .robot { display: grid; grid-template-columns: minmax(0, 1fr) 234px; gap: var(--space-8) var(--space-16); align-items: start; margin-top: var(--space-8); }
+  .robot-photo { grid-area: 1 / 2; }
+  .robot-photo :global(.fig img) { width: auto; max-height: 480px; }
+  @media (max-width: 1100px) {
+    .robot { grid-template-columns: minmax(0, 1fr); }
+    .robot-photo { grid-area: auto; }
+  }
 </style>

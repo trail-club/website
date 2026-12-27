@@ -1,17 +1,25 @@
 /* Design tokens. Change colors, fonts and spacing here only.
-   When the team logo / colors are decided, update --accent and friends. */
+   Hierarchy comes from weight and tone, not from many font sizes. */
 :root {
-  /* TRAIL Club palette: moss green + trail orange on a warm paper color */
-  --bg: #FAF8F1;
-  --bg-subtle: #F2EFE2;
+  /* The three colors of the TRAIL Club logo (public/brand/logo.svg). These are fixed;
+     the other colors below are lighter or darker versions of them.
+     Orange is only 3.8:1 on the page background: use it for small marks, never for text.
+     Teal and orange stay distinct for P-, D- and T-type color vision; check that again if either changes. */
+  --brand-teal: #0F5257;
+  --brand-orange: #EA4300;
+  --brand-paper: #F2EFE2;
+
+  --bg: #FDFCF8;
+  --bg-subtle: #F7F5EC;
   --surface: #FFFFFF;
-  --text: #1F2A18;
-  --text-muted: #55604B;
-  --border: #E2DDCB;
-  --accent: #3D5A2A;
+  --text: #14211F;
+  --text-muted: #50615F;
+  --border: #DFDCCF;
+  --accent: var(--brand-teal);
   --accent-text: #FFFFFF;
-  --accent-subtle: #E6ECDC;
-  --accent-2: #D4602A;          /* orange: small highlights only, not for body text */
+  --accent-subtle: #E1ECEB;
+  --accent-2: var(--brand-orange);
+  --footer-bg: var(--brand-paper);
   --ok: #2F7A3A;
   --warn: #9A5A00;
   --muted-badge: #6B7263;
@@ -20,15 +28,16 @@
   --ph-border: #3B6FD8;
   --ph-text: #1E3F8A;
 
-  --font-sans: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+  /* Latin text: Instrument Sans (self-hosted, see global.css). Japanese: the reader's system font. */
+  --font-sans: "Instrument Sans Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-lg: 1.125rem;
-  --fs-xl: 1.5rem;
-  --fs-2xl: 2rem;
-  --fs-3xl: clamp(2rem, 5vw, 3rem);
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: clamp(2.5rem, 4.6vw, 4rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -38,25 +47,28 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --space-24: 6rem;
 
-  --radius: 10px;
+  --radius: 4px;
+  --rail-width: 200px;          /* fixed navigation on the left (desktop) */
   --content-width: 1080px;
-  --prose-width: 72ch;
-  --gutter: 16px;
+  --prose-width: 68ch;
+  --gutter: 20px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #171F12;
-    --bg-subtle: #1E2918;
-    --surface: #1E2918;
-    --text: #ECEADF;
-    --text-muted: #AAB29E;
-    --border: #33402B;
-    --accent: #A8C98A;
-    --accent-text: #171F12;
-    --accent-subtle: #26341E;
-    --accent-2: #E9874F;
+    --bg: #0C1B1C;
+    --bg-subtle: #12282A;
+    --surface: #12282A;
+    --text: #F2EFE2;
+    --text-muted: #A3B5B3;
+    --border: #28403F;
+    --accent: #8CCBC7;
+    --accent-text: #0C1B1C;
+    --accent-subtle: #1A3738;
+    --accent-2: #FF7C4F;          /* the orange of logo-dark.svg */
+    --footer-bg: #12282A;
     --ok: #7CCB8A;
     --warn: #E2B354;
     --muted-badge: #9AA28F;

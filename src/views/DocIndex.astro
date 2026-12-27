@@ -47,14 +47,16 @@ const title = t(lang, section === "research" ? "research.title" : "sw.title");
     pages.length > 0 && (
       <section>
         <h2>{section === "software" ? t(lang, "sw.packages") : t(lang, "home.explore")}</h2>
-        <div class="grid">
+        <ul class="rows">
           {pages.map((d) => (
-            <a class="card" href={localePath(lang, `/${section}/${d.slug}`)}>
-              <h3>{d.entry.data.title}</h3>
-              {d.entry.data.description && <p>{d.entry.data.description}</p>}
-            </a>
+            <li>
+              <a href={localePath(lang, `/${section}/${d.slug}`)}>
+                <span class="row-title">{d.entry.data.title}</span>
+                {d.entry.data.description && <span class="row-text">{d.entry.data.description}</span>}
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     )
   }

@@ -109,3 +109,7 @@ export async function getAchievements() {
 export function youtubeEmbed(id: string) {
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`;
 }
+
+export function youtubeWatch(id: string) {
+  return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+}

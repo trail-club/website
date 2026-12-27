@@ -2,6 +2,7 @@
 - id: qualification-video-2027
   kind: video
   src: "8MoN0KZ-T8U"
+  poster: /images/qualification-pick-and-place.jpg
   caption: "RoboCup@Home 2027 qualification video: the Toyota HSR at RoboCup Japan Open 2026"
   caption_ja: "RoboCup@Home 2027 資格審査動画: RoboCup Japan Open 2026 での Toyota HSR"
   year: 2026

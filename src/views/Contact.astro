@@ -41,9 +41,9 @@ const links = [
 </Base>
 
 <style>
-  .info { display: grid; gap: var(--space-4); max-width: var(--prose-width); }
-  .info > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--space-4); border-bottom: 1px solid var(--border); padding-bottom: var(--space-3); }
-  dt { color: var(--text-muted); font-weight: 600; font-size: var(--fs-sm); }
+  .info { margin: 0; max-width: 760px; border-top: 1px solid var(--border); }
+  .info > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-4); border-bottom: 1px solid var(--border); padding: var(--space-3) 0; }
+  dt { color: var(--text-muted); }
   dd { margin: 0; }
   @media (max-width: 520px) { .info > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 </style>

@@ -12,6 +12,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "6.0.0",
     "astro": "7.4.7"
   },
   "devDependencies": {

@@ -8,7 +8,7 @@
 
 | 審査項目 | 求められていること | 埋めるファイル | 表示されるページ |
 | --- | --- | --- | --- |
-| **H-G1**（合否） | 今年撮った、メンバーの大半と組み上がったロボットが一緒に写った写真 | `site.yaml` の `team_photo` / `team_photo_year` | Home、Team |
+| **H-G1**（合否） | 今年撮った、メンバーの大半と組み上がったロボットが一緒に写った写真 | `site.yaml` の `team_photo` / `team_photo_year` | Team（TDP の Fig. A1(b) にもある。規則は「TDP・動画・サイトのどれか」なので Home には無くてよい） |
 | **S-W1**（0–5） | チーム名、PI・Team Leader・Contact Person、所属、ロボット。PI は個人ページへのリンク付き | `site.yaml`、`members/*.md`（`roles: [pi]` と `url`）、`pages/*/robot.md` | Home、Team、Robot、Contact |
 | **S-W2**（0–5） | 過去5年の論文。ダウンロードできるリンク付き | `publications.yaml`、`public/papers/*.pdf` | Publications |
 | **S-W3**（0–5） | リポジトリへのリンク。活動中で、他チームが使える程度に文書化されている | `software.yaml`（今は空。HSR・AhaRobot のコードは公開しない方針） | — |

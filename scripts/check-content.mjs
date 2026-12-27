@@ -90,6 +90,7 @@ if (readYaml("src/data/achievements.yaml").length === 0) missing.push("achieveme
 // --- media ---
 for (const m of readYaml("src/data/media.yaml")) {
   if (m.kind === "photo" && !publicFile(m.src)) errors.push(`media.yaml: ${m.id} file is missing: public${m.src}`);
+  if (m.poster && !publicFile(m.poster)) errors.push(`media.yaml: ${m.id} poster is missing: public${m.poster}`);
 }
 
 // --- drafts that are still hidden ---

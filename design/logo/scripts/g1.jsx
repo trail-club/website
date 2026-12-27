@@ -42,8 +42,8 @@ function club(G, x0, P) {
   fill(cShape, c);
   x += 60 + 12;
   rect(G, x, 0, 22, 100, c); x += 22 + 12;                                                     // l
-  rect(G, x, 38, 22, 31, c); cap(arc(G, x + 32, 69, 21, 180, 0, c, 22), "butt"); rect(G, x + 42, 38, 22, 62, c); x += 64 + 12; // u
-  rect(G, x, 0, 22, 100, c); cap(arc(G, x + 34, 69, 21, 0, 359.9, c, 22), "butt"); x += 66;   // b
+  rect(G, x, 38, 22, 32, c); cap(arc(G, x + 32, 69, 21, 180, 0, c, 22), "butt"); rect(G, x + 42, 38, 22, 62, c); x += 64 + 12; // u
+  rect(G, x, 0, 22, 100, c); cap(arc(G, x + 34, 69, 21, 0, 361, c, 22), "butt"); x += 66;   // b
   return x - x0;
 }
 

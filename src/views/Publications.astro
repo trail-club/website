@@ -26,7 +26,7 @@ const years = [...new Set(pubs.map((p) => p.data.year))];
     }
     {
       years.map((y) => (
-        <section>
+        <section class="year">
           <h2>{y}</h2>
           <ol class="pubs">
             {pubs
@@ -36,7 +36,7 @@ const years = [...new Set(pubs.map((p) => p.data.year))];
                   <div class="title">{p.data.title}</div>
                   <div class="muted">{p.data.authors.join(", ")}</div>
                   <div>
-                    <em>{p.data.venue}</em>
+                    {p.data.venue}
                     {p.data.type === "tdp" && <span class="badge muted">{t(lang, "pubs.type.tdp")}</span>}
                   </div>
                   <div class="actions">
@@ -61,12 +61,19 @@ const years = [...new Set(pubs.map((p) => p.data.year))];
 
 <style>
   :global(.ph) { margin-bottom: var(--space-4); }
-  .pubs { list-style: none; padding: 0; margin: 0; }
-  .pubs li { padding: var(--space-4) 0; border-bottom: 1px solid var(--border); }
-  .title { font-weight: 600; }
+  .year { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); border-top: 1px solid var(--border); margin-top: var(--space-8); }
+  .year + .year { margin-top: 0; }
+  .year h2 { font-size: var(--fs-base); font-weight: 400; letter-spacing: 0; line-height: inherit; color: var(--text-muted); font-variant-numeric: tabular-nums; margin: 0; padding: var(--space-4) 0; }
+  .pubs { list-style: none; padding: 0; margin: 0; max-width: 820px; }
+  .pubs li { padding: var(--space-4) 0; }
+  .title { font-weight: 600; text-wrap: balance; }
   .badge { margin-left: var(--space-2); }
-  .actions { display: flex; gap: var(--space-4); margin-top: var(--space-1); font-size: var(--fs-sm); }
-  .actions a { display: inline-flex; align-items: center; min-height: 32px; }
-  details { margin-top: var(--space-2); font-size: var(--fs-sm); }
-  summary { cursor: pointer; color: var(--accent); }
+  .actions { display: flex; gap: var(--space-4); margin-top: var(--space-1); }
+  .actions a { display: inline-flex; align-items: center; min-height: 32px; color: var(--accent); }
+  summary { cursor: pointer; width: fit-content; color: var(--text-muted); }
+  summary:hover { color: var(--text); }
+  @media (max-width: 760px) {
+    .year { grid-template-columns: minmax(0, 1fr); }
+    .year h2 { padding-bottom: 0; }
+  }
 </style>

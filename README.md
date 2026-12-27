@@ -36,7 +36,8 @@ npm run check:strict   # 埋まっていない項目があれば失敗する（�
 | お知らせ | `src/content/news/{en,ja}/*.md` |
 | 色・フォント・余白 | `src/styles/tokens.css` |
 | ナビやボタンの文言 | `src/lib/i18n.ts` |
-| ページの一覧（ナビと Home のカード） | `src/lib/pages.ts` |
+| ページの一覧（左のナビ、スマホのメニュー、フッター） | `src/lib/pages.ts` |
+| Home の最初の3つ（ロボット・手法・資格審査動画） | `src/data/site.yaml` の `robot_photo` / `qualification_video_still` / `qualification_video` と `qualification_video_poster` |
 | 審査で必要な項目（「未入力」の枠と内容チェックの文言） | `src/lib/requirements.mjs` |
 
 - `_` で始まるファイルはテンプレートで、サイトには出ない。
@@ -56,39 +57,50 @@ npm run check:strict   # 埋まっていない項目があれば失敗する（�
 - 手元で公開用と同じ形に枠つきで作るときは `SHOW_PLACEHOLDERS=true npm run build`。
 - Markdown の本文では `<div class="placeholder">ここに入るもの</div>` と書くと同じ枠になる。本文を書いたらこの行を消す。下書きでないページに残っていると `npm run check:content` が知らせる。
 
+## デザイン
+
+- 強弱は文字の大きさではなく、太さと濃さでつける。色・大きさ・余白は `src/styles/tokens.css` の値を使う。
+- 英数字のフォントは Instrument Sans（SIL Open Font License）。npm の `@fontsource-variable/instrument-sans` から入れ、サイト自身から配信する。日本語は見る人の端末のフォントで表示する。
+- 一覧は枠つきのカードではなく、細い罫線で区切った行にする（`.rows`、`Results.astro`）。ボタンは `.pill` の1種類だけ。
+- 動画（`VideoPlayer.astro`）は静止画を出しておき、再生を押したときに YouTube のプレーヤーを読み込む。資格審査動画を差し替えたら、`site.yaml` と `media.yaml` の静止画も差し替える。
+- Home の最初の3つは右へ行くほど大きくなる。ロゴの、ロボットが山道を歩く絵に合わせている。
+
 ## ロゴ
 
-ロゴは「AhaRobot が坂を登りながらオレンジの物を掲げる絵」と「TRAIL·club」の文字の組み合わせ（G1 案）。
-文字で書くチーム名は **TRAIL Club**。
+ロゴは「バックパックを背負い、杖を持って歩くロボット」と「TRAIL Club」の文字の組み合わせ（J3 案、ティール）。
+特定のロボット（HSR や AhaRobot）の絵ではない。文字で書くチーム名は **TRAIL Club**。
 
 | ファイル | 中身 | 使う場所 |
 | --- | --- | --- |
-| `design/logo/trail-club-logo.ai` | 確定版の Illustrator ファイル（用途ごとのアートボード） | 編集の元 |
-| `public/brand/logo.svg` | 横組み、明るい背景用 | ヘッダー（高さ 40px） |
-| `public/brand/logo-dark.svg` | 横組み、暗い背景用 | ダークモードのヘッダー |
-| `public/brand/logo-mono.svg` | 1色（緑） | 印刷・Tシャツなど |
-| `public/brand/mark.svg` | 絵だけ（正方形） | SNS のアイコンなど |
-| `public/brand/favicon.svg` | RealSense の頭だけ | ブラウザのタブ |
+| `public/brand/logo.svg` | 文字が2行、明るい背景用 | ヘッダー（高さ 52px、スマホでは 44px） |
+| `public/brand/logo-dark.svg` | 文字が2行、暗い背景用 | ダークモードのヘッダー |
+| `public/brand/logo-mono.svg` | 1色（ティール） | 1色で印刷するとき |
+| `public/brand/mark.svg` | ロボットの全身だけ（正方形） | SNS のアイコンなど |
+| `public/brand/favicon.svg` | ロボットの頭とバックパック。ダークモードでは明るい色になる | ブラウザのタブ |
 | `public/brand/apple-touch-icon.png` | 180×180 | スマホのホーム画面 |
 | `public/brand/og.png` | 1200×630 | SNS で共有したときの画像 |
-| `design/logo-proposals/trail-club-logo-proposals.ai` | 検討した全案（A・B・R・F・G） | 記録 |
+| `design/logo-proposals/j3-hiker/teal/` | 編集の元（SVG）。文字が1行のロゴ、坂を登る縦組み、Tシャツやステッカー用の丸いパッチもある | 編集、印刷 |
+| `design/logo-proposals/` のほかのフォルダと `.ai` | 検討した案（A・B・R・F・G・H・J）、J3 の色違い、前のロゴ（`g1/`） | 記録 |
 
-ロゴは Illustrator のスクリプトで描いている（`design/logo/scripts/`）。形を変えるときは `g1.jsx` を直して次を実行すると、
-`.ai` を描き直し、上の `public/brand/` のファイルも作り直す（Illustrator が必要）。
+- 左のナビで使える幅は 160px。1行のロゴは入らないので、ヘッダーには2行のものを使う。
+- 32px 以下で使うときは、全身ではなく頭とバックパックの絵（`favicon.svg`）を使う。
+- 文字は Space Grotesk（SIL Open Font License）をアウトラインにしたもの。
+- `design/logo/` は前のロゴ（G1）の Illustrator ファイルとスクリプト。**`design/logo/scripts/run.sh` を実行すると `public/brand/` が前のロゴに戻るので、実行しない。**
 
-```bash
-design/logo/scripts/run.sh
-```
+### 配色
 
-配色:
+テーマカラーは TRAIL Club ロゴの2色と生成りの3色。サイトのほかの色は、これらを明るく・暗くしたもの（`src/styles/tokens.css`）。
 
-| 名前 | 色 | 使い方 |
-| --- | --- | --- |
-| 苔色 | `#3D5A2A` | ロゴ、リンク、強調 |
-| オレンジ | `#D4602A` | ロゴのアクセント、小さな強調だけ（明るい背景では文字に使わない。コントラストが 3.6:1 しかない） |
-| 生成り | `#F2EFE2` | ロゴの背景、暗い背景用ロゴの色 |
+| 名前 | 色 | `tokens.css` | 使い方 |
+| --- | --- | --- | --- |
+| ティール | `#0F5257` | `--brand-teal` | ロゴ、主なボタン、リンクの下線 |
+| オレンジ（朱色寄り） | `#EA4300` | `--brand-orange` | ロゴのアクセント、今いるページの点、再生の三角（文字には使わない。明るい背景でのコントラストが 3.8:1 しかない） |
+| 生成り | `#F2EFE2` | `--brand-paper` | フッターと再生ボタンの背景 |
 
-サイトの色は `src/styles/tokens.css` にまとめてある。色を変えるときは、文字と背景のコントラスト比 4.5:1 以上を守る。
+暗い背景用のロゴは `#F6EAD2` と `#FF7C4F`。
+
+文字と背景のコントラスト比は 4.5:1 以上を守る。
+カラーユニバーサルデザインのため、ロゴの色は背景と 3:1 以上のコントラストをとり、P型・D型・T型の色覚のシミュレーションでも2色が見分けられるようにしてある。色を変えるときは確かめ直す。
 
 ## 公開
 

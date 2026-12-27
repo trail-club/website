@@ -70,7 +70,7 @@ export const REQUIREMENTS = {
   },
   brand: {
     label: "ブランド素材（Illustrator で作成）",
-    edit: "public/brand/ に書き出し、src/data/site.yaml の各項目。色は src/styles/tokens.css の --accent など",
+    edit: "public/brand/ に書き出し、src/data/site.yaml の各項目。色は src/styles/tokens.css の --brand-teal など",
     fields: [
       { key: "favicon", why: BRAND, ja: "ファビコン（正方形 SVG）→ favicon", file: true },
       { key: "apple_touch_icon", why: BRAND, ja: "ホーム画面用アイコン（180×180 PNG）→ apple_touch_icon", file: true },
@@ -133,7 +133,7 @@ export const REQUIREMENTS = {
 };
 
 /** site.yaml keys whose value is a file under public/ */
-export const SITE_FILE_KEYS = Object.values(REQUIREMENTS).flatMap((r) => (r.fields ?? []).filter((f) => f.file).map((f) => f.key)).concat("logo_dark");
+export const SITE_FILE_KEYS = Object.values(REQUIREMENTS).flatMap((r) => (r.fields ?? []).filter((f) => f.file).map((f) => f.key)).concat("logo_dark", "qualification_video_poster", "qualification_video_still");
 
 /** Fields of a requirement that are still empty in site data. */
 export function missingFields(id, site) {
