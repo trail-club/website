@@ -36,13 +36,13 @@ AhaRobot は、開発者がハードウェア設計をオープンソースと�
 | 台車 | 差動二輪 |
 | 胴体 | 昇降機構 |
 | 腕 | グリッパ付きの双腕 |
-| 頭部 | パン・チルト。Intel RealSense D435i（RGB-D カメラ）を搭載 |
+| 頭部 | Intel RealSense D435i（RGB-D カメラ）を搭載 |
 | アクチュエータ | Feetech STS3215 シリアルバスサーボ。ESP32 のサーボドライバで駆動 |
 | 計算機 | NVIDIA DGX Spark（視覚言語モデル、セグメンテーション、音声認識）と NVIDIA RTX 5090 搭載のノート PC |
 
 ### ソフトウェア
 
-Ubuntu 24.04 と ROS 2 Jazzy で動き、Gazebo Harmonic で開発・検証しています。
+Ubuntu 24.04 と ROS 2 Jazzy で動き、Gazebo Harmonic と Isaac Sim で開発・検証しています。
 
 ### できること
 

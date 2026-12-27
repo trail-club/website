@@ -36,13 +36,13 @@ AhaRobot is a low-cost dual-arm mobile manipulator whose hardware design was pub
 | Base | Differential-drive two-wheel base |
 | Torso | Lift |
 | Arms | Two arms with grippers |
-| Head | Pan / tilt head with an Intel RealSense D435i RGB-D camera |
+| Head | Equipped with an Intel RealSense D435i RGB-D camera |
 | Actuators | Feetech STS3215 serial bus servos, driven by an ESP32-based servo driver |
 | Computing | NVIDIA DGX Spark (vision-language models, segmentation, speech recognition) and a laptop with an NVIDIA RTX 5090 |
 
 ### Software
 
-The software runs on Ubuntu 24.04 with ROS 2 Jazzy, and is developed and tested in Gazebo Harmonic.
+The software runs on Ubuntu 24.04 with ROS 2 Jazzy, and is developed and tested in Gazebo Harmonic and Isaac Sim.
 
 ### Abilities
 

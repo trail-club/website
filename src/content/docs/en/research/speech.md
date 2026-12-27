@@ -1,6 +1,6 @@
 ---
 title: Speech recognition with the arena's vocabulary
-description: Whisper with a prompt of names, places and objects, and a confirmation step before the robot acts.
+description: Whisper, prompted with the arena's names, places and objects, transcribes spoken commands.
 order: 10
 ---
 

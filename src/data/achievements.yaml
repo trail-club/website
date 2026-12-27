@@ -4,7 +4,7 @@
 # - id: rcjo-2026
 #   year: 2026
 #   event: RoboCup Japan Open 2026
-#   event_ja: ロボカップジャパンオープン2026
+#   event_ja: RoboCup Japan Open 2026（日本大会）
 #   league: "@Home OPL"
 #   result: "5th place"
 #   result_ja: "5位"
@@ -12,56 +12,56 @@
 - id: rc-2026
   year: 2026
   event: RoboCup 2026 Incheon
-  event_ja: ロボカップ2026 仁川世界大会
+  event_ja: RoboCup 2026 Incheon（世界大会）
   league: "@Home OPL"
   result: "Qualified; did not attend"
   result_ja: "出場資格を得たが不参加"
 - id: rcjo-2026
   year: 2026
   event: RoboCup Japan Open 2026
-  event_ja: ロボカップジャパンオープン2026
+  event_ja: RoboCup Japan Open 2026（日本大会）
   league: "@Home DSPL"
   result: "4th place"
   result_ja: "4位"
 - id: rcjo-2025
   year: 2025
   event: RoboCup Japan Open 2025
-  event_ja: ロボカップジャパンオープン2025
+  event_ja: RoboCup Japan Open 2025（日本大会）
   league: "@Home DSPL"
   result: "3rd place; 1st in Technical Challenge"
   result_ja: "3位、テクニカルチャレンジ1位"
 - id: rc-2024
   year: 2024
   event: RoboCup 2024 Eindhoven
-  event_ja: ロボカップ2024 アイントホーフェン世界大会
+  event_ja: RoboCup 2024 Eindhoven（世界大会）
   league: "@Home DSPL"
   result: "4th place"
   result_ja: "4位"
 - id: rcjo-2024
   year: 2024
   event: RoboCup Japan Open 2024
-  event_ja: ロボカップジャパンオープン2024
+  event_ja: RoboCup Japan Open 2024（日本大会）
   league: "@Home DSPL"
   result: "1st place; 1st in Technical Challenge"
   result_ja: "1位、テクニカルチャレンジ1位"
 - id: rc-2023
   year: 2023
   event: RoboCup 2023 Bordeaux
-  event_ja: ロボカップ2023 ボルドー世界大会
+  event_ja: RoboCup 2023 Bordeaux（世界大会）
   league: "@Home DSPL"
   result: "3rd place"
   result_ja: "3位"
 - id: rcjo-2023
   year: 2023
   event: RoboCup Japan Open 2023
-  event_ja: ロボカップジャパンオープン2023
+  event_ja: RoboCup Japan Open 2023（日本大会）
   league: "@Home DSPL"
   result: "1st place; 3rd in Technical Challenge"
   result_ja: "1位、テクニカルチャレンジ3位"
 - id: rcjo-2022
   year: 2022
   event: RoboCup Japan Open 2022
-  event_ja: ロボカップジャパンオープン2022
+  event_ja: RoboCup Japan Open 2022（日本大会）
   league: "@Home DSPL"
   result: "3rd place"
   result_ja: "3位"
@@ -75,7 +75,7 @@
 - id: rcjo-2020
   year: 2020
   event: RoboCup Japan Open 2020
-  event_ja: ロボカップジャパンオープン2020
+  event_ja: RoboCup Japan Open 2020（日本大会）
   league: "@Home DSPL"
   result: "2nd place; 1st in Technical Challenge"
   result_ja: "2位、テクニカルチャレンジ1位"
