@@ -213,11 +213,11 @@ const structuredData = rest === "/" && !notFound && {
   .copyright { grid-column: 1 / -1; font-size: var(--fs-sm); }
 
   /* The signs on the trail are the list of pages; as text it is needed only where they have no labels */
-  @media (min-width: 1061px) {
+  @media (min-width: 1201px) {
     .foot-nav { display: none; }
     .foot { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
   }
-  @media (max-width: 1060px) { .site-footer { margin-top: calc(-1 * var(--space-16)); } }
+  @media (max-width: 1200px) { .site-footer { margin-top: calc(-1 * var(--space-16)); } }
 
   /* Narrow screens: the rail becomes a bar at the top with a menu */
   @media (max-width: 960px) {

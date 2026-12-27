@@ -21,16 +21,17 @@ const HEIGHT = 74;
 const y = (x: number) => 40 + 9 * (1 - Math.cos((Math.PI * x) / 100)) + 5 * (1 - Math.cos((6 * Math.PI * x) / 100));
 const line = Array.from({ length: 101 }, (_, x) => `${x},${(HEIGHT - y(x)).toFixed(2)}`).join(" ");
 const START = 12; // the robot on Home, beside the START sign
+const STEP = 70.2 / (PAGES.length - 1); // from one sign to the next
 const signs = PAGES.map((page, i) => ({
   ...page,
-  x: Number((21 + (i * 70.2) / (PAGES.length - 1)).toFixed(1)),
+  x: Number((21 + i * STEP).toFixed(1)),
   here: current === page.path || current.startsWith(page.path + "/"),
 }));
 const at = signs.find((s) => s.here)?.x ?? START;
 ---
 
 <nav class="trail" aria-label="Footer" data-trail>
-  <div class="stage" style={`--start:${y(0)}px;--end:${y(100)}px`}>
+  <div class="stage" style={`--start:${y(0)}px;--end:${y(100)}px;--step:${STEP.toFixed(2)}%`}>
     <svg class="hill" viewBox={`0 0 100 ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
       <polygon points={`0,${HEIGHT} ${line} 100,${HEIGHT}`} />
       <polyline points={line} />
@@ -190,12 +191,12 @@ const at = signs.find((s) => s.here)?.x ?? START;
     @keyframes bob { to { transform: translateY(-8px); } }
   }
 
-  /* Too narrow for seven labels side by side: only the sign the robot is at (or walking to) has one,
+  /* Too narrow for all the labels side by side (check this width again when a page is added): only the sign the robot is at (or walking to) has one,
      at the foot of the hill, clear of the other dots. The footer lists the pages as text below (Base.astro). */
-  @media (max-width: 1060px) {
+  @media (max-width: 1200px) {
     .trail { --size: 60px; --sky: 96px; --post: 96px; }
     .post.start { height: calc(var(--post) + 6px); } /* the ground rises from here to the robot */
-    a { width: 11.7%; padding: 0; }
+    a { width: var(--step); min-width: 0; padding: 0; }
     a span { position: absolute; left: 50%; bottom: 2px; translate: -50% 0; clip-path: inset(50%); }
     .trail:not(.going) a[aria-current="page"] span, a.target span { clip-path: none; }
   }

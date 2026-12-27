@@ -1,0 +1,26 @@
+---
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { getPage } from "../lib/content";
+import { t, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const page = await getPage(lang, "join");
+const title = page?.entry.data.title ?? t(lang, "nav.join");
+const Content = page ? (await render(page.entry)).Content : undefined;
+---
+
+<Base lang={lang} title={title} description={page?.entry.data.description}>
+  <div class="container page">
+    {page?.fallback && <p class="notice">{t(lang, "doc.fallback")}</p>}
+    {page?.entry.data.draft && <p class="notice">{t(lang, "doc.draft")}</p>}
+    <h1>{title}</h1>
+    {page?.entry.data.description && <p class="lead">{page.entry.data.description}</p>}
+    {Content && <div class="prose join"><Content /></div>}
+  </div>
+</Base>
+
+<style>
+  .join { margin-top: var(--space-8); }
+</style>
