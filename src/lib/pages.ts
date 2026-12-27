@@ -8,5 +8,6 @@ export const PAGES = [
   { path: "/publications", key: "nav.publications" },
   { path: "/achievements", key: "nav.achievements" },
   { path: "/media", key: "nav.media" },
+  { path: "/join", key: "nav.join" },
   { path: "/contact", key: "nav.contact" },
 ] as const satisfies readonly { path: string; key: UiKey }[];

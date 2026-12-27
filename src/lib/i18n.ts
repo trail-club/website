@@ -10,10 +10,11 @@ const ui = {
     "nav.software": "Software",
     "nav.achievements": "Achievements",
     "nav.media": "Media",
+    "nav.join": "Join us",
     "nav.contact": "Contact",
     "nav.menu": "Menu",
     "lang.switch": "日本語",
-    // <title> of Home and the descriptions search engines show under each page (robot and approach pages: in their Markdown)
+    // <title> of Home and the descriptions search engines show under each page (robot, join and approach pages: in their Markdown)
     "home.title": "RoboCup@Home team at the University of Tokyo",
     "home.desc": "TRAIL Club is a RoboCup@Home team from the Matsuo-Iwasawa Laboratory, The University of Tokyo. We develop robots that help people with everyday tasks at home.",
     "team.desc": "The people of TRAIL Club, the RoboCup@Home team of the Matsuo-Iwasawa Laboratory, The University of Tokyo: principal investigator, team leader, members and alumni.",
@@ -90,6 +91,7 @@ const ui = {
     "nav.software": "ソフトウェア",
     "nav.achievements": "大会成績",
     "nav.media": "写真・動画",
+    "nav.join": "メンバー募集",
     "nav.contact": "連絡先",
     "nav.menu": "メニュー",
     "lang.switch": "English",
