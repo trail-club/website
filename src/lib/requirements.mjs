@@ -121,10 +121,6 @@ export const REQUIREMENTS = {
     edit: "src/data/achievements.yaml",
     criterion: "CfP / 審査",
   },
-  news: {
-    label: "お知らせ（大会への出場決定、結果など）",
-    edit: "src/content/news/<lang>/YYYY-MM-DD-slug.md（_template.md をコピー）",
-  },
   robotVideo: {
     label: "ロボットの動画（YouTube）",
     note: "タスクのデモ、大会での様子など",

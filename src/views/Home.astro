@@ -114,14 +114,6 @@ const dateFmt = new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { dat
         </section>
       )
     }
-    {
-      news.length === 0 && showPlaceholders && (
-        <section>
-          <h2>{t(lang, "home.news")}</h2>
-          <Placeholder req="news" edit={`src/content/news/${lang}/YYYY-MM-DD-slug.md（_template.md をコピー）`} />
-        </section>
-      )
-    }
   </div>
 </Base>
 
