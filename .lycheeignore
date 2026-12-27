@@ -7,3 +7,10 @@
 # so pages added in a PR are 404 until it is merged. Internal links are relative and
 # are still checked against dist/ (--root-dir).
 ^https://trail-club\.jp/
+
+# Instagram sends any non-browser request to its login page, whether or not the account
+# exists, so checking it proves nothing and can fail when it limits requests.
+^https://www\.instagram\.com/
+
+# X answers 403 to requests from GitHub Actions, even though the page opens in a browser.
+^https://x\.com/

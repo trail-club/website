@@ -15,7 +15,7 @@ In RoboCup@Home we test this aim on household tasks: rather than training a sepa
 The pages below describe the system that ran on our Toyota HSR at RoboCup Japan Open 2026, the robot we registered for RoboCup@Home 2027.
 The full technical description is in our [Team Description Paper](/papers/trail-club-tdp-2027.pdf).
 
-![Overview of our system on the HSR. Foundation models (pink) are used for speech recognition, planning, segmentation and checking the robot's own actions; arena knowledge constrains their outputs.](/images/system-overview.svg)
+![Overview of our system on the HSR. Four parts are foundation models: Whisper for speech recognition, the LLM planner for planning, SAM 3 for segmentation, and VLM checks of the robot's own actions. Arena knowledge constrains their outputs.](/images/system-overview.svg)
 
 ## Two rules for using foundation models
 

@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Email from "../components/Email.astro";
 import Placeholder from "../components/Placeholder.astro";
+import SocialIcon from "../components/SocialIcon.astro";
 import { displayName, getMembers, getSite, membersWithRole } from "../lib/content";
 import { pick, t, type Lang } from "../lib/i18n";
 
@@ -13,9 +14,13 @@ const affiliation = pick(lang, site, "affiliation");
 const links = [
   ["GitHub", site.github],
   ["YouTube", site.youtube],
-  ["X", site.x],
-  ["Instagram", site.instagram],
 ].filter((l): l is [string, string] => Boolean(l[1]));
+const social = [
+  { name: "X", href: site.x },
+  { name: "Instagram", href: site.instagram },
+] as const;
+/** "https://x.com/name" → "@name" */
+const handle = (href: string) => `@${new URL(href).pathname.split("/")[1]}`;
 ---
 
 <Base lang={lang} title={t(lang, "contact.title")}>
@@ -37,6 +42,9 @@ const links = [
       {links.map(([label, href]) => (
         <div><dt>{label}</dt><dd><a href={href}>{href}</a></dd></div>
       ))}
+      {social.map(({ name, href }) => href && (
+        <div><dt>{name}</dt><dd><a class="social" href={href}><SocialIcon name={name} />{handle(href)}</a></dd></div>
+      ))}
     </dl>
   </div>
 </Base>
@@ -46,5 +54,6 @@ const links = [
   .info > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-4); border-bottom: 1px solid var(--border); padding: var(--space-3) 0; }
   dt { color: var(--text-muted); }
   dd { margin: 0; }
+  .social { display: inline-flex; align-items: center; gap: var(--space-2); vertical-align: top; }
   @media (max-width: 520px) { .info > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 </style>

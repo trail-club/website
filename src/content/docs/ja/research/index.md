@@ -12,7 +12,7 @@ RoboCup@Home ではこの目標を家庭内のタスクで試しています。�
 以下のページでは、RoboCup@Home 2027 に登録したロボット Toyota HSR で、RoboCup Japan Open 2026 のときに動かしていたシステムを紹介します。
 技術的な詳細は [Team Description Paper](/papers/trail-club-tdp-2027.pdf)（英語）にあります。
 
-![HSR で動かしているシステムの全体像。基盤モデル（ピンク）を音声認識、計画、セグメンテーション、ロボット自身の動作の確認に使い、会場の情報で出力を絞り込む。](/images/system-overview.svg)
+![HSR で動かしているシステムの全体像。基盤モデルを使うのは4か所: 音声認識（Whisper）、計画（LLM planner）、セグメンテーション（SAM 3）、ロボット自身の動作の確認（VLM checks）。会場の情報で出力を絞り込む。](/images/system-overview.svg)
 
 ## 基盤モデルを使うときの2つの方針
 

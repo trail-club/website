@@ -25,7 +25,7 @@ npm run check:strict   # 埋まっていない項目があれば失敗する（�
 
 | 何を変えるか | ファイル |
 | --- | --- |
-| チーム名・所属・連絡先・チーム写真・資格審査動画 | `src/data/site.yaml` |
+| チーム名・所属・連絡先・SNS・チーム写真・資格審査動画 | `src/data/site.yaml`（X と Instagram のロゴは `src/components/SocialIcon.astro`） |
 | メンバー（1人1ファイル） | `src/content/members/<name>.md`（`_template.md` をコピー） |
 | 論文・TDP | `src/data/publications.yaml` と `public/papers/*.pdf` |
 | 公開リポジトリ（今は無し。Software ページも出していない） | `src/data/software.yaml` |
@@ -102,6 +102,7 @@ npm run check:strict   # 埋まっていない項目があれば失敗する（�
 
 文字と背景のコントラスト比は 4.5:1 以上を守る。
 カラーユニバーサルデザインのため、ロゴの色は背景と 3:1 以上のコントラストをとり、P型・D型・T型の色覚のシミュレーションでも2色が見分けられるようにしてある。色を変えるときは確かめ直す。
+ボタンの枠線（`--control-border`）も背景と 3:1 以上にする。図では色の違いだけで区別せず、明るさの差や印を添え、代替テキストに「ピンクの箱」のような色の名前だけで書かない。
 
 ## 公開
 
