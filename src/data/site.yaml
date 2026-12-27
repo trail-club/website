@@ -4,7 +4,7 @@
 - id: main
   team_name: TRAIL Club
   # 検索エンジンに載せない（未完成の間）。内容が揃ったら false にする。
-  noindex: true
+  noindex: false
   # 公開サイトにも「未入力」の枠を出す（提出前まで）。審査の前に必ず false にする。
   show_placeholders: false
   league: RoboCup@Home Open Platform League (OPL)
@@ -14,7 +14,8 @@
   affiliation_url: https://weblab.t.u-tokyo.ac.jp/
   tagline: TRAIL Club develops robots that help people with everyday tasks at home.
   tagline_ja: TRAIL Club は、家庭での暮らしを支援するロボットを開発しています。
-  contact_email: robocup@weblab.t.u-tokyo.ac.jp
+  # Write "[at]" instead of the at sign: this repository is public and is searched for addresses too.
+  contact_email: "robocup [at] weblab.t.u-tokyo.ac.jp"
   github: https://github.com/trail-club
   youtube: ""
   x: ""

@@ -1,0 +1,35 @@
+---
+/**
+ * An email address that address harvesters do not find. It is shown with "[at]" instead of the
+ * at sign, and the HTML has only its two halves, without an address or a mailto link.
+ * CSS shows the text, so it can be read without JavaScript. The script makes the mailto link only
+ * when someone points at, focuses or clicks it, so a bot that just runs the page does not get it.
+ */
+interface Props {
+  /** "user [at] host" (as in site.yaml); a normal at sign works too */
+  address: string;
+}
+const [user, host, ...rest] = Astro.props.address.split(/\s*\[at\]\s*|@/).map((s) => s.trim());
+if (!user || !host || rest.length > 0) throw new Error("Email.astro: not an email address (see contact_email in src/data/site.yaml)");
+---
+
+<a class="email" data-user={user} data-host={host}></a>
+
+<script>
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("a.email[data-user]")) {
+    const { user, host } = a.dataset;
+    const reveal = () => {
+      a.href = `mailto:${user}@${host}`;
+      a.textContent = `${user} [at] ${host}`; // the same text as the CSS version, but it can be selected
+      a.removeAttribute("data-user"); // turns off the CSS version below
+      a.removeAttribute("data-host");
+    };
+    a.href = "#"; // reachable with the keyboard; replaced before the click takes effect
+    for (const type of ["pointerenter", "focus", "click"]) a.addEventListener(type, reveal, { once: true });
+  }
+</script>
+
+<style>
+  .email { overflow-wrap: anywhere; }
+  .email[data-user]::before { content: attr(data-user) " [at] " attr(data-host); }
+</style>

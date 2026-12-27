@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Email from "../components/Email.astro";
 import Placeholder from "../components/Placeholder.astro";
 import { displayName, getMembers, getSite, membersWithRole } from "../lib/content";
 import { pick, t, type Lang } from "../lib/i18n";
@@ -28,7 +29,7 @@ const links = [
         <div><dt>{t(lang, "team.contact")}</dt><dd>{contacts.map((m) => displayName(lang, m)).join(", ")}</dd></div>
       )}
       {site.contact_email && (
-        <div><dt>{t(lang, "contact.email")}</dt><dd><a href={`mailto:${site.contact_email}`}>{site.contact_email}</a></dd></div>
+        <div><dt>{t(lang, "contact.email")}</dt><dd><Email address={site.contact_email} /></dd></div>
       )}
       {affiliation && (
         <div><dt>{t(lang, "contact.affiliation")}</dt><dd>{site.affiliation_url ? <a href={site.affiliation_url}>{affiliation}</a> : affiliation}</dd></div>

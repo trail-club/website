@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import fontUrl from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
+import Email from "../components/Email.astro";
 import NavList from "../components/NavList.astro";
 import Placeholder from "../components/Placeholder.astro";
 import { getSite, showPlaceholders } from "../lib/content";
@@ -107,7 +108,7 @@ const links = [
           <NavList lang={lang} current={current} />
         </nav>
         <ul class="links">
-          {site.contact_email && <li><a href={`mailto:${site.contact_email}`}>{site.contact_email}</a></li>}
+          {site.contact_email && <li><Email address={site.contact_email} /></li>}
           {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
         </ul>
         {missingBrand.length > 0 && <Placeholder req="brand" note={missingBrand.join(" / ")} />}
@@ -142,8 +143,8 @@ const links = [
   .foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: var(--space-8); }
   .foot-team { display: grid; align-content: start; gap: var(--space-1); }
   .links { display: grid; align-content: start; }
-  .links a { display: inline-block; padding: 5px 0; color: var(--text-muted); text-decoration: none; }
-  .links a:hover { color: var(--text); }
+  .links :global(a) { display: inline-block; padding: 5px 0; color: var(--text-muted); text-decoration: none; }
+  .links :global(a:hover) { color: var(--text); }
   .copyright { grid-column: 1 / -1; font-size: var(--fs-sm); }
 
   /* Narrow screens: the rail becomes a bar at the top with a menu */
@@ -163,6 +164,6 @@ const links = [
   }
   @media (max-width: 760px) {
     .foot { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-    .site-footer :global(nav a), .links a { padding: 10px 0; }
+    .site-footer :global(nav a), .links :global(a) { padding: 10px 0; }
   }
 </style>
