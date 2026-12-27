@@ -25,7 +25,7 @@ npm run check:strict   # 埋まっていない項目があれば失敗する（�
 
 | 何を変えるか | ファイル |
 | --- | --- |
-| チーム名・所属・連絡先・チーム写真・資格審査動画 | `src/data/site.yaml` |
+| チーム名・所属・連絡先・SNS・チーム写真・資格審査動画 | `src/data/site.yaml`（X と Instagram のロゴは `src/components/SocialIcon.astro`） |
 | メンバー（1人1ファイル） | `src/content/members/<name>.md`（`_template.md` をコピー） |
 | 論文・TDP | `src/data/publications.yaml` と `public/papers/*.pdf` |
 | 公開リポジトリ（今は無し。Software ページも出していない） | `src/data/software.yaml` |

@@ -4,6 +4,7 @@ import fontUrl from "@fontsource-variable/instrument-sans/files/instrument-sans-
 import Email from "../components/Email.astro";
 import NavList from "../components/NavList.astro";
 import Placeholder from "../components/Placeholder.astro";
+import SocialIcon from "../components/SocialIcon.astro";
 import { getSite, showPlaceholders } from "../lib/content";
 import { localePath, pick, stripLang, t, type Lang } from "../lib/i18n";
 import { missingFields } from "../lib/requirements.mjs";
@@ -34,9 +35,11 @@ const year = new Date().getFullYear();
 const links = [
   ["GitHub", site.github],
   ["YouTube", site.youtube],
-  ["X", site.x],
-  ["Instagram", site.instagram],
 ].filter((l): l is [string, string] => Boolean(l[1]));
+const social = [
+  { name: "X", href: site.x },
+  { name: "Instagram", href: site.instagram },
+] as const;
 ---
 
 <!doctype html>
@@ -110,6 +113,11 @@ const links = [
         <ul class="links">
           {site.contact_email && <li><Email address={site.contact_email} /></li>}
           {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+          {(site.x || site.instagram) && (
+            <li class="social">
+              {social.map(({ name, href }) => href && <a href={href} aria-label={name}><SocialIcon name={name} /></a>)}
+            </li>
+          )}
         </ul>
         {missingBrand.length > 0 && <Placeholder req="brand" note={missingBrand.join(" / ")} />}
         <div class="muted copyright">© {year} {site.team_name}. {t(lang, "footer.rights")}</div>
@@ -145,6 +153,10 @@ const links = [
   .links { display: grid; align-content: start; }
   .links :global(a) { display: inline-block; padding: 5px 0; color: var(--text-muted); text-decoration: none; }
   .links :global(a:hover) { color: var(--text); }
+  /* logos only: 44px touch targets, moved left so that the first logo lines up with the text above */
+  .social { display: flex; margin-left: -12px; }
+  .links .social a { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--text); }
+  .links .social a:hover { color: var(--accent); }
   .copyright { grid-column: 1 / -1; font-size: var(--fs-sm); }
 
   /* Narrow screens: the rail becomes a bar at the top with a menu */
