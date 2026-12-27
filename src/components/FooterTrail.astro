@@ -1,0 +1,186 @@
+---
+/**
+ * The top edge of the footer is a mountain trail with a sign for each page, and the robot of the logo
+ * stands at the sign of the page being read (at the start of the trail on Home). When another sign is
+ * clicked it walks there, and then the page opens. The signs are ordinary links: without JavaScript,
+ * or when the reader prefers reduced motion, they open the page at once.
+ */
+import { localePath, t, type Lang } from "../lib/i18n";
+import { PAGES } from "../lib/pages";
+
+interface Props {
+  lang: Lang;
+  /** current path without the language prefix, e.g. "/research/speech" */
+  current: string;
+}
+const { lang, current } = Astro.props;
+
+// The trail: x in % of the width, y in px above the bottom. It is level at both ends, where it goes on
+// as a straight line to the edges of the window. The script reads it back from the <polyline>.
+const HEIGHT = 74;
+const y = (x: number) => 40 + 9 * (1 - Math.cos((Math.PI * x) / 100)) + 5 * (1 - Math.cos((6 * Math.PI * x) / 100));
+const line = Array.from({ length: 101 }, (_, x) => `${x},${(HEIGHT - y(x)).toFixed(2)}`).join(" ");
+const START = 10;
+const signs = PAGES.map((page, i) => ({
+  ...page,
+  x: Number((21 + (i * 70.2) / (PAGES.length - 1)).toFixed(1)),
+  here: current === page.path || current.startsWith(page.path + "/"),
+}));
+const at = signs.find((s) => s.here)?.x ?? START;
+---
+
+<nav class="trail" aria-label="Footer" data-trail>
+  <div class="stage" style={`--start:${y(0)}px;--end:${y(100)}px`}>
+    <svg class="hill" viewBox={`0 0 100 ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+      <polygon points={`0,${HEIGHT} ${line} 100,${HEIGHT}`} />
+      <polyline points={line} />
+    </svg>
+    <ul>
+      {signs.map((s) => (
+        <li>
+          <a href={localePath(lang, s.path)} data-at={s.x} style={`--at:${s.x}%;--up:${y(s.x).toFixed(1)}px`} aria-current={s.here ? "page" : undefined}><span>{t(lang, s.key)}</span></a>
+        </li>
+      ))}
+    </ul>
+    <div class="robot" data-at={at} style={`--x:${at}%;--y:${y(at).toFixed(1)}px`}>
+    {/* public/brand/mark.svg, with the parts that move in groups of their own */}
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+      <g class="leg back"><path d="M259.8 406.7 237.8 446.7Q234.7 452.3 228.7 454.7L200 466.2L206.7 473.7Q207.8 475 208.7 476.4Q209.5 477.8 210.1 479.4Q210.6 481 210.8 482.7Q211.1 484.3 211 486Q210.9 487.7 210.4 489.3Q210 490.9 209.3 492.4Q208.6 493.9 207.6 495.3Q206.5 496.6 205.3 497.7Q204 498.8 202.6 499.7Q201.2 500.5 199.6 501.1Q198 501.6 196.3 501.8Q194.7 502.1 193 502Q191.3 501.9 189.7 501.4Q188.1 501 186.6 500.3Q185.1 499.6 183.7 498.6Q182.4 497.5 181.3 496.3L157.3 469.3Q156.2 468 155.3 466.6Q154.5 465.2 153.9 463.6Q153.4 462 153.2 460.3Q152.9 458.7 153 457Q153.1 455.3 153.6 453.7Q154 452.1 154.7 450.6Q155.4 449.1 156.4 447.7Q157.5 446.4 158.7 445.3Q160 444.2 161.4 443.3Q161.8 443.1 162.3 442.9Q163.7 441.9 165.3 441.3L209.3 423.7L224.6 396C225 396 225.5 396 226 396H261.9Q261.9 396.2 261.9 396.5Q262.1 398.2 261.9 400Q261.7 401.7 261.2 403.4Q260.6 405.1 259.8 406.7ZM230 438C230 433.6 226.4 430 222 430C217.6 430 214 433.6 214 438C214 442.4 217.6 446 222 446C226.4 446 230 442.4 230 438Z" /></g>
+      <g class="leg front"><path d="M272.1 396H300C305 396 309.9 395.3 314.5 393.9L348.8 419.6Q350.8 421.1 352.3 423Q353.8 425 354.7 427.3Q355.6 429.6 355.9 432.1Q356.2 434.5 355.8 437L350.2 470H376Q377.5 470 378.9 470.3Q380.4 470.6 381.7 471.1Q383.1 471.7 384.3 472.5Q385.6 473.3 386.6 474.4Q387.7 475.4 388.5 476.7Q389.3 477.9 389.9 479.3Q390.4 480.6 390.7 482.1Q391 483.5 391 485Q391 486.5 390.7 487.9Q390.4 489.4 389.9 490.7Q389.3 492.1 388.5 493.3Q387.7 494.6 386.6 495.6Q385.6 496.7 384.3 497.5Q383.1 498.3 381.7 498.9Q380.4 499.4 378.9 499.7Q377.5 500 376 500H332Q331.5 500 331 500Q330.8 500 330.6 500Q328.8 500 327 499.8Q325.3 499.5 323.6 498.8Q322 498.2 320.5 497.3Q319 496.3 317.7 495.1Q316.4 493.9 315.4 492.5Q314.3 491 313.6 489.4Q312.9 487.8 312.5 486.1Q312.1 484.3 312 482.6Q312 480.8 312.2 479L318.4 441.8L279.2 412.4Q277.8 411.3 276.6 410Q275.4 408.7 274.5 407.2Q273.6 405.6 273 404Q272.4 402.3 272.2 400.5Q271.9 398.8 272 397Q272.1 396.5 272.1 396ZM346 434C346 429.6 342.4 426 338 426C333.6 426 330 429.6 330 434C330 438.4 333.6 442 338 442C342.4 442 346 438.4 346 434Z" /></g>
+      <g class="top">
+        <path d="M220 80H221.3L209.4 44.2Q208.9 42.9 209 41.5Q209.1 40.1 209.7 38.9Q210.4 37.6 211.4 36.7Q212.5 35.8 213.8 35.4Q215.1 34.9 216.5 35Q217.9 35.1 219.1 35.7Q220.4 36.4 221.3 37.4Q222.2 38.5 222.6 39.8L236 80H340C365.4 80 386 100.6 386 126V180C386 205.4 365.4 226 340 226H220C194.6 226 174 205.4 174 180V126C174 100.6 194.6 80 220 80ZM257 118C237.7 118 222 133.7 222 153C222 172.3 237.7 188 257 188H321C340.3 188 356 172.3 356 153C356 133.7 340.3 118 321 118Z" />
+        <path class="orange" d="M338 153C338 164 329 173 318 173C307 173 298 164 298 153C298 142 307 133 318 133C329 133 338 142 338 153ZM232 32C232 42.5 223.5 51 213 51C202.5 51 194 42.5 194 32C194 21.5 202.5 13 213 13C223.5 13 232 21.5 232 32Z" />
+        <path d="M226 240H300C319.9 240 336 256.1 336 276V305.1L333.4 306.3L298.7 268.9Q296.7 266.7 294.2 264.9Q291.7 263.1 289 261.8Q286.2 260.6 283.2 259.9Q280.2 259.1 277.2 259Q274.1 258.9 271.1 259.4Q268.1 259.9 265.2 260.9Q262.4 262 259.8 263.6Q257.2 265.2 254.9 267.3Q252.7 269.3 250.9 271.8Q249.1 274.3 247.8 277Q246.6 279.8 245.9 282.8Q245.1 285.8 245 288.8Q244.9 291.9 245.4 294.9Q245.9 297.9 246.9 300.8Q248 303.6 249.6 306.2Q251.2 308.8 253.3 311.1L303.3 365.1Q306.6 368.7 310.9 371.1Q315.2 373.5 320 374.4Q320.9 374.6 321.7 374.7C315.7 379.3 308.2 382 300 382H226C206.1 382 190 365.9 190 346V276C190 256.1 206.1 240 226 240Z" />
+        <path class="orange" d="M108 240H148C163.5 240 176 252.5 176 268V344C176 359.5 163.5 372 148 372H108C92.5 372 80 359.5 80 344V268C80 252.5 92.5 240 108 240ZM93 188H141C151.5 188 160 196.5 160 207C160 217.5 151.5 226 141 226H93C82.5 226 74 217.5 74 207C74 196.5 82.5 188 93 188Z" />
+        <path d="M288.5 278.5 330 323.4 378.8 300.6Q380.3 299.9 382 299.5Q382.1 299.4 382.3 299.4C383.5 291.9 387.3 285.2 392.8 280.5L396.2 302.4L399.9 325.8L400.9 332.6C399.2 331.8 397.5 330.9 395.9 329.8Q394.6 330.7 393.2 331.4L333.2 359.4Q330.7 360.5 328.1 360.9Q325.4 361.2 322.7 360.7Q320.1 360.2 317.7 358.8Q315.4 357.5 313.5 355.5L263.5 301.5Q262.4 300.3 261.5 298.9Q260.6 297.5 260.1 295.9Q259.5 294.3 259.2 292.7Q258.9 291 259 289.3Q259.1 287.7 259.5 286Q259.9 284.4 260.6 282.9Q261.3 281.4 262.2 280Q263.2 278.7 264.5 277.5Q265.7 276.4 267.1 275.5Q268.5 274.6 270.1 274.1Q271.7 273.5 273.3 273.2Q275 272.9 276.7 273Q278.3 273.1 280 273.5Q281.6 273.9 283.1 274.6Q284.6 275.3 286 276.2Q287.3 277.2 288.5 278.5ZM444 304C444 313.7 439.6 322.3 432.6 328L424.4 275.1C435.9 279.7 444 290.9 444 304Z" />
+        <path class="orange stick" d="M405.9 208.8 449.9 490.8Q450.1 492.3 449.8 493.9Q449.4 495.4 448.5 496.7Q447.5 498 446.2 498.8Q444.8 499.7 443.2 499.9Q441.7 500.1 440.1 499.8Q438.6 499.4 437.3 498.5Q436 497.5 435.2 496.2Q434.3 494.8 434.1 493.2L390.1 211.2Q389.9 209.7 390.2 208.1Q390.6 206.6 391.5 205.3Q392.5 204 393.8 203.2Q395.2 202.3 396.8 202.1Q398.3 201.9 399.9 202.2Q401.4 202.6 402.7 203.5Q404 204.5 404.8 205.8Q405.7 207.2 405.9 208.8Z" />
+      </g>
+    </svg>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const trail = document.querySelector<HTMLElement>("[data-trail]");
+  if (trail) {
+    const robot = trail.querySelector<HTMLElement>(".robot")!;
+    const line = trail.querySelector("polyline")!;
+    const height = line.ownerSVGElement!.viewBox.baseVal.height;
+    const heights = [...line.points].map((p) => height - p.y); // at x = 0, 1, … 100 %
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const home = Number(robot.dataset.at);
+    let x = home;
+    let target: HTMLAnchorElement | undefined;
+    let frame = 0;
+
+    function moveTo(to: number) {
+      x = to;
+      const i = Math.min(Math.floor(x), heights.length - 2);
+      robot.style.setProperty("--x", `${x}%`);
+      robot.style.setProperty("--y", `${heights[i] + (heights[i + 1] - heights[i]) * (x - i)}px`);
+    }
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      removeEventListener("beforeunload", stop);
+      robot.classList.remove("walking");
+      trail!.classList.remove("going");
+      target?.classList.remove("target");
+      target = undefined;
+    }
+
+    function walk(sign: HTMLAnchorElement, to: number) {
+      stop();
+      target = sign;
+      sign.classList.add("target");
+      trail!.classList.add("going");
+      robot.classList.add("walking");
+      robot.classList.toggle("left", to < x);
+      // Another link clicked on the way wins: do not open this sign's page after it.
+      addEventListener("beforeunload", stop);
+      const from = x;
+      const duration = 450 + Math.abs(to - from) * 11;
+      let start: number | undefined;
+      const step = (now: number) => {
+        start ??= now;
+        const p = Math.min((now - start) / duration, 1);
+        moveTo(from + (to - from) * (p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2));
+        if (p < 1) {
+          frame = requestAnimationFrame(step);
+          return;
+        }
+        stop();
+        location.href = sign.href;
+      };
+      frame = requestAnimationFrame(step);
+    }
+
+    trail.addEventListener("click", (e) => {
+      const sign = (e.target as Element).closest<HTMLAnchorElement>("a[data-at]");
+      if (!sign) return;
+      const to = Number(sign.dataset.at);
+      // Left to the browser: "open in a new tab" and similar clicks, and a second click by someone in a hurry.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still.matches || to === x || sign === target) return;
+      e.preventDefault();
+      walk(sign, to);
+    });
+
+    // Back to this page with the browser's back button: the robot is here again, not where it walked to.
+    addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      stop();
+      robot.classList.remove("left");
+      moveTo(home);
+    });
+  }
+</script>
+
+<style>
+  .trail { --size: 84px; overflow: hidden; padding-left: var(--rail-width); }
+  .stage { position: relative; max-width: calc(var(--content-width) + 2 * var(--gutter)); height: calc(var(--size) + 70px); }
+
+  /* The ground is the footer's background; the parts beside the stage are level */
+  .hill { position: absolute; inset: auto 0 0; width: 100%; height: 74px; }
+  .hill polygon { fill: var(--footer-bg); }
+  .hill polyline { fill: none; stroke: var(--control-border); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+  .stage::before, .stage::after { content: ""; position: absolute; bottom: 0; width: 100vw; background: var(--footer-bg); border-top: 2px solid var(--control-border); }
+  .stage::before { right: 100%; height: calc(var(--start) + 1px); }
+  .stage::after { left: 100%; height: calc(var(--end) + 1px); }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { position: absolute; left: var(--at); bottom: 0; height: calc(var(--up) + 12px); min-width: 44px; padding: 21px 8px 0; translate: -50% 0; color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.4; text-align: center; text-decoration: none; white-space: nowrap; }
+  a::before { content: ""; position: absolute; left: 50%; top: 12px; width: 10px; height: 10px; translate: -50% -50%; border: 2px solid var(--text-muted); border-radius: 50%; background: var(--footer-bg); }
+  a:hover, .target { color: var(--text); }
+  a:hover::before { border-color: var(--text); background: var(--text); }
+  a[aria-current="page"] { color: var(--text); font-weight: 600; }
+  a[aria-current="page"]::before, a.target::before { border-color: var(--accent-2); background: var(--accent-2); }
+  a:focus-visible { outline-offset: -2px; }
+
+  .robot { position: absolute; left: var(--x); bottom: calc(var(--y) - var(--size) * 0.02); width: var(--size); height: var(--size); translate: -53% 0; pointer-events: none; }
+  .robot.left { scale: -1 1; translate: -47% 0; }
+  .robot svg { --robot: var(--brand-teal); display: block; width: 100%; height: 100%; overflow: visible; fill: var(--robot); fill-rule: evenodd; }
+  .robot .orange { fill: var(--accent-2); }
+  @media (prefers-color-scheme: dark) { .robot svg { --robot: #F6EAD2; } /* as in logo-dark.svg */ }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .leg.front { transform-origin: 300px 396px; }
+    .leg.back { transform-origin: 243px 396px; }
+    .stick { transform-origin: 419px 304px; }
+    .walking .leg.front { animation: swing 200ms ease-in-out infinite alternate; }
+    .walking .leg.back { animation: swing 200ms ease-in-out infinite alternate-reverse; }
+    .walking .stick { animation: swing 400ms ease-in-out infinite alternate; }
+    .walking .top { animation: bob 200ms ease-in-out infinite alternate; }
+    @keyframes swing { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+    @keyframes bob { to { transform: translateY(-8px); } }
+  }
+
+  /* Too narrow for seven labels side by side: only the sign the robot is at (or walking to) has one,
+     at the foot of the hill, clear of the other dots. The footer lists the pages as text below (Base.astro). */
+  @media (max-width: 1060px) {
+    a { width: 11.7%; padding: 0; }
+    a span { position: absolute; left: 50%; bottom: 2px; translate: -50% 0; clip-path: inset(50%); }
+    .trail:not(.going) a[aria-current="page"] span, a.target span { clip-path: none; }
+  }
+  @media (max-width: 960px) { .trail { padding-left: 0; } }
+  @media (max-width: 760px) { .trail { --size: 60px; } }
+</style>

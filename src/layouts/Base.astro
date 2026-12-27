@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import fontUrl from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 import Email from "../components/Email.astro";
+import FooterTrail from "../components/FooterTrail.astro";
 import NavList from "../components/NavList.astro";
 import Placeholder from "../components/Placeholder.astro";
 import SocialIcon from "../components/SocialIcon.astro";
@@ -101,26 +102,29 @@ const social = [
     </main>
 
     <footer class="site-footer">
-      <div class="container foot">
-        <div class="foot-team">
-          <strong>{site.team_name}</strong>
-          <span class="muted">{site.league}</span>
-          {pick(lang, site, "affiliation") && <span class="muted">{pick(lang, site, "affiliation")}</span>}
+      <FooterTrail lang={lang} current={current} />
+      <div class="ground">
+        <div class="container foot">
+          <div class="foot-team">
+            <strong>{site.team_name}</strong>
+            <span class="muted">{site.league}</span>
+            {pick(lang, site, "affiliation") && <span class="muted">{pick(lang, site, "affiliation")}</span>}
+          </div>
+          <nav class="foot-nav" aria-label="Footer (list)">
+            <NavList lang={lang} current={current} />
+          </nav>
+          <ul class="links">
+            {site.contact_email && <li><Email address={site.contact_email} /></li>}
+            {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+            {(site.x || site.instagram) && (
+              <li class="social">
+                {social.map(({ name, href }) => href && <a href={href} aria-label={name}><SocialIcon name={name} /></a>)}
+              </li>
+            )}
+          </ul>
+          {missingBrand.length > 0 && <Placeholder req="brand" note={missingBrand.join(" / ")} />}
+          <div class="muted copyright">© {year} {site.team_name}. {t(lang, "footer.rights")}</div>
         </div>
-        <nav aria-label="Footer">
-          <NavList lang={lang} current={current} />
-        </nav>
-        <ul class="links">
-          {site.contact_email && <li><Email address={site.contact_email} /></li>}
-          {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
-          {(site.x || site.instagram) && (
-            <li class="social">
-              {social.map(({ name, href }) => href && <a href={href} aria-label={name}><SocialIcon name={name} /></a>)}
-            </li>
-          )}
-        </ul>
-        {missingBrand.length > 0 && <Placeholder req="brand" note={missingBrand.join(" / ")} />}
-        <div class="muted copyright">© {year} {site.team_name}. {t(lang, "footer.rights")}</div>
       </div>
     </footer>
   </body>
@@ -139,15 +143,17 @@ const social = [
 
   /* NavList renders the <ul>; style it from here */
   .site-header :global(ul), .site-footer :global(ul) { list-style: none; margin: 0; padding: 0; }
-  .site-header :global(nav a), .site-footer :global(nav a), .lang { display: block; padding: 5px 0; color: var(--text-muted); text-decoration: none; }
-  .site-header :global(nav a:hover), .site-footer :global(nav a:hover), .lang:hover { color: var(--text); }
-  .site-header :global(nav a[aria-current="page"]), .site-footer :global(nav a[aria-current="page"]) { color: var(--text); font-weight: 600; }
+  .site-header :global(nav a), .foot-nav :global(a), .lang { display: block; padding: 5px 0; color: var(--text-muted); text-decoration: none; }
+  .site-header :global(nav a:hover), .foot-nav :global(a:hover), .lang:hover { color: var(--text); }
+  .site-header :global(nav a[aria-current="page"]), .foot-nav :global(a[aria-current="page"]) { color: var(--text); font-weight: 600; }
   /* the current page is marked with an orange dot, like the robot's eye in the logo */
   .site-header :global(nav a[aria-current="page"])::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--accent-2); vertical-align: 0.1em; }
   .lang { margin-top: var(--space-4); font-size: var(--fs-sm); }
   .menu { display: none; }
 
-  .site-footer { background: var(--footer-bg); padding: var(--space-8) 0 var(--space-12) var(--rail-width); }
+  /* The sky over the trail (FooterTrail.astro) reaches into the empty space at the end of the page */
+  .site-footer { margin-top: calc(-1 * var(--space-12)); }
+  .ground { background: var(--footer-bg); margin-top: -1px; padding: var(--space-6) 0 var(--space-12) var(--rail-width); }
   .foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: var(--space-8); }
   .foot-team { display: grid; align-content: start; gap: var(--space-1); }
   .links { display: grid; align-content: start; }
@@ -159,11 +165,17 @@ const social = [
   .links .social a:hover { color: var(--accent); }
   .copyright { grid-column: 1 / -1; font-size: var(--fs-sm); }
 
+  /* The signs on the trail are the list of pages; as text it is needed only where they have no labels */
+  @media (min-width: 1061px) {
+    .foot-nav { display: none; }
+    .foot { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
+  }
+
   /* Narrow screens: the rail becomes a bar at the top with a menu */
   @media (max-width: 960px) {
     .site-header { position: sticky; inset: 0 0 auto; width: auto; display: flex; align-items: center; gap: var(--space-2); min-height: 60px; padding: 0 var(--gutter); overflow: visible; background: var(--bg); }
     main { margin-left: 0; }
-    .site-footer { padding-left: 0; }
+    .ground { padding-left: 0; }
     .brand { margin: 0 auto 0 -4px; }
     .brand-logo { height: 44px; }
     .nav-desktop { display: none; }
@@ -176,6 +188,6 @@ const social = [
   }
   @media (max-width: 760px) {
     .foot { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-    .site-footer :global(nav a), .links :global(a) { padding: 10px 0; }
+    .foot-nav :global(a), .links :global(a) { padding: 10px 0; }
   }
 </style>
