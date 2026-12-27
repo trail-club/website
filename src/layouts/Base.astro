@@ -66,6 +66,22 @@ const structuredData = rest === "/" && !notFound && {
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    {
+      /* English URLs are the default ones: open the Japanese page instead when the reader prefers Japanese. First in
+         <head>, so that it runs before anything is drawn. The language chosen with the switch (script at the end of this
+         file) wins over the browser's languages. Coming from a page of this site, e.g. with the switch opened in a new
+         tab, the reader has asked for English. Japanese URLs never redirect: search engines read the site with an
+         English browser and would lose the Japanese pages. */
+      lang === "en" && !notFound && (
+        <script is:inline define:vars={{ jaPath: localePath("ja", rest) }}>
+          let lang;
+          try { lang = localStorage.getItem("lang"); } catch { /* storage is blocked */ }
+          lang ??= (navigator.languages ?? [navigator.language]).map((l) => l.toLowerCase().split("-")[0]).find((l) => l === "en" || l === "ja");
+          const fromThisSite = document.referrer.startsWith(location.origin + "/");
+          if (lang === "ja" && !fromThisSite) location.replace(jaPath + location.search + location.hash);
+        </script>
+      )
+    }
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
@@ -153,6 +169,13 @@ const structuredData = rest === "/" && !notFound && {
     </footer>
   </body>
 </html>
+
+<script>
+  // Remember the language chosen with the switch, for the redirect in <head>
+  document.querySelector<HTMLAnchorElement>("a.lang")?.addEventListener("click", (e) => {
+    try { localStorage.setItem("lang", (e.currentTarget as HTMLAnchorElement).hreflang); } catch { /* storage is blocked */ }
+  });
+</script>
 
 <style>
   .skip { position: absolute; left: -9999px; }
